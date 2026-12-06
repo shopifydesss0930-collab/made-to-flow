@@ -1,0 +1,41 @@
+# MADE TO FLOW 项目记忆（每次开始工作前先读）
+
+## 老板与沟通方式
+- 老板 Desmond（Team Leader），初学者，用中文沟通。解释要简单、一步一步说。
+- 不要大规模重做网站，不要推翻已确认的设计。先说方案，再做。
+- 这个仓库直接推到 main 就会自动上线（Cloudflare Worker `madetoflow-site`）。小改动（换照片、改文字）可以直接推；大改动先给老板看预览。
+- 跟 DEXORA 是两个不同的生意、不同的仓库，不要混在一起。
+
+## 生意是什么
+- Made To Flow：婚礼流程设计与统筹（Wedding Flow Designer & Coordinator），Kuala Lumpur，服务整个西马（KL、Selangor、Penang、JB）。
+- 目标客户：已经订好 vendor、缺人把流程串起来的新人（主要华人新人）。
+- 主 CTA：WhatsApp 010-568 1636。电邮 madetoflowevent@gmail.com · IG @made_to_flow。
+- Slogan：你享受当下，流程交给我们。/ You enjoy the moment. We take care of the flow.
+- 报价不公开固定配套，按婚礼规模报价。
+
+## 视觉（V4，已确认，不要改）
+- 象牙 #F4EFE6（主底色）· 深酒红褐 #2A1514（文字和深色段落）· 酒红 #6E1F1E（只用在 CTA）。
+- 字体：Noto Serif SC（中文标题）· Cormorant Garamond 斜体（英文点缀）· Manrope（内文）。
+- 风格：编辑式婚礼杂志感，大图与留白交替。深色段落里的按钮用象牙色。
+- **已否决**：常青绿 / 森林绿、薄荷绿、Crimson 红字标题、全暗色版。
+
+## 网站结构
+- 静态 HTML，没有构建步骤。`public/index.html` 是整个首页（CSS/JS 都写在里面），照片和影片在 `public/media/`。
+- 首页顺序：Hero 轮播 → Intro → Why → 幕后时间线（影片）→ 服务（8 项）→ 流程（5 步）→ 真实婚礼 → 评价 → 关于 → 报价说明 → FAQ → 联络表单（生成 WhatsApp 讯息）→ 收尾 → Footer；有浮动 WhatsApp 按钮。
+- **Hero 轮播**（`#heroMedia img` + `#heroDots button`，每 6 秒换一张）：加照片时也要加一个点按钮，数量要一样。每张用 `object-position` 调手机裁切。
+  - 2026-12-07 现在 4 张：jack-rebecca-stage.jpg（舞台切蛋糕，老板新给的；屏幕上的名字是 AI 修图写错的，已提醒老板）→ march-in.jpg（新人进场、宾客拍手）→ penang-ceremony.jpg → kacey.jpg。
+  - 旧的 jack-rebecca-cake.jpg 保留，DEXORA 作品区等地方可能还在用。
+- 照片放上来前先压缩（长边约 2000px 以内，JPG 质量约 82）。
+
+## 电子请柬（E-Invitation）
+- 在 `public/invite/<名字>/`，例如 `affinityx-goat`（GOAT 活动请柬：信封开场、蜡封、路线图、结尾影片）、`kacey-adrian`。
+- 做请柬时用 mtf-e-invitation 技能。
+
+## 部署
+- GitHub：shopifydesss0930-collab/made-to-flow。
+- Cloudflare Worker：`madetoflow-site`（`wrangler.jsonc` 的 name 要跟它一样），推上 main 自动部署。
+- 网址：https://madetoflow-site.shopifydesss0930.workers.dev （还没有自己的域名）。
+
+## 待处理
+- 买域名（候选 madetoflow.com / madetoflowwedding.com，在 Cloudflare 买）→ 之后加 sitemap / robots、Google Search Console、Google Business Profile、Web Analytics。
+- 第一张 Hero 照片如果老板拿到名字正确的版本，就换掉。
