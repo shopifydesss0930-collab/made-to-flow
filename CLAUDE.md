@@ -23,8 +23,9 @@
 - 静态 HTML，没有构建步骤。`public/index.html` 是整个首页（CSS/JS 都写在里面），照片和影片在 `public/media/`。
 - 首页顺序：Hero 轮播 → Intro → Why → 幕后时间线（影片）→ 服务（8 项）→ 流程（5 步）→ 真实婚礼 → 评价 → 关于 → 报价说明 → FAQ → 联络表单（生成 WhatsApp 讯息）→ 收尾 → Footer；有浮动 WhatsApp 按钮。
 - **Hero 轮播**（`#heroMedia img` + `#heroDots button`，每 6 秒换一张）：加照片时也要加一个点按钮，数量要一样。每张用 `object-position` 调手机裁切。
-  - 2026-12-07 现在 4 张：jack-rebecca-stage.jpg（舞台切蛋糕，老板新给的；屏幕上的名字是 AI 修图写错的，已提醒老板）→ march-in.jpg（新人进场、宾客拍手）→ penang-ceremony.jpg → kacey.jpg。
+  - 2026-12-07 现在 4 张：jack-rebecca-stage.jpg（舞台切蛋糕，老板新给的；屏幕上的名字是 AI 修图写错的，已提醒老板）→ march-in.jpg（Wilson & Christie 新人进场、宾客拍手）→ penang-ceremony.jpg → kacey.jpg。
   - 旧的 jack-rebecca-cake.jpg 保留，DEXORA 作品区等地方可能还在用。
+- **真实婚礼**（2026-12-07）共 5 个，左右交替：Wilson & Christie（28.11.2026，雨天换方案，附英文评价）→ Ziliang & Janice（17.10.2026，Gemencheh，影片 `ziliang-janice.mp4` 用 `.wed.wide` 3:2 横版，附评价）→ Adrian & Kacey → Penang 海边证婚 → Jack & Rebecca。案例下的新人评价用 `.cap blockquote`。
 - 照片放上来前先压缩（长边约 2000px 以内，JPG 质量约 82）。
 
 ## 电子请柬（E-Invitation）

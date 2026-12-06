@@ -190,6 +190,10 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
 .wed .names.cn{font-family:var(--display-cn);font-size:clamp(26px,3.6vw,36px)}
 .wed .meta{font-size:11px;letter-spacing:.26em;color:var(--stone);text-transform:uppercase}
 .wed .cap p{color:#5A4E4B;max-width:28em}
+.wed .cap blockquote{margin:10px 0 0;padding-left:16px;border-left:1px solid var(--sand);font-family:var(--display-cn);font-size:16px;line-height:1.8;color:var(--ink);max-width:26em}
+.wed .cap blockquote span{display:block;margin-top:6px;font-family:var(--body);font-size:11px;letter-spacing:.24em;color:var(--stone);text-transform:uppercase}
+.wed.wide .m1{aspect-ratio:3/2}
+.wed.wide .m2{margin-top:0}
 @media (min-width:860px){
   .wed .m1{grid-column:1/8;grid-row:1/3;aspect-ratio:4/5}
   .wed .m2{grid-column:8/12;grid-row:1;width:auto;margin:0;justify-self:stretch}
@@ -197,6 +201,7 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
   .wed.flip .m1{grid-column:6/13}
   .wed.flip .m2{grid-column:2/6}
   .wed.flip .cap{grid-column:1/6}
+  .wed.wide .m1{aspect-ratio:3/2}
 }
 
 /* testimonials */
@@ -459,6 +464,26 @@ footer a:hover{text-decoration:underline}
       <h2>真实的婚礼，<br>真实的瞬间。</h2>
     </div>
     <div class="work">
+      <article class="wed">
+        <div class="m1"><img src="media/wilson-christie-backdrop.jpg" alt="Wilson 与 Christie 的婚礼布置，米白布幔与灯串" loading="lazy"></div>
+        <div class="m2"><img src="media/wilson-christie-table.jpg" alt="Wilson 与 Christie 的迎宾桌，婚纱照与留言卡" loading="lazy"></div>
+        <div class="cap rise">
+          <div class="meta">28.11.2026 · Rain Plan B</div>
+          <div class="names">Wilson &amp; Christie</div>
+          <p>婚礼当天突然下雨，原本的安排要全部重来。我们和场地、布置、司仪一起临时换方案，重新排好宾客动线，新人照样笑着走完进场。</p>
+          <blockquote>We honestly didn't know what to do when the rain hit, but the team pulled everything together. Desmond, our coordinator, was such a big help.<span>— Wilson &amp; Christie</span></blockquote>
+        </div>
+      </article>
+      <article class="wed flip wide">
+        <div class="m1"><video class="lazy-video" muted loop playsinline preload="none" poster="media/ziliang-janice-poster.jpg" aria-label="Ziliang 与 Janice 婚礼当天的统筹片段"><source data-src="media/ziliang-janice.mp4" type="video/mp4"></video></div>
+        <div class="m2"><img src="media/ziliang-janice.jpg" alt="统筹团队在台前为 Ziliang 与 Janice 讲解流程" loading="lazy"></div>
+        <div class="cap rise">
+          <div class="meta">17.10.2026 · Gemencheh, N. Sembilan</div>
+          <div class="names">Ziliang &amp; Janice</div>
+          <p>礼堂婚礼。布置、游戏、舞台节目到最后的气球落下，大小细节我们先处理好，新人只需要尽情享受。</p>
+          <blockquote>整個過程都很好，謝謝你們，讓我的婚禮圓滿結束。<span>— Ziliang &amp; Janice</span></blockquote>
+        </div>
+      </article>
       <article class="wed">
         <div class="m1"><img src="media/kacey.jpg" alt="Adrian 与 Kacey 在宴会厅" loading="lazy"></div>
         <div class="m2"><video class="lazy-video" muted loop playsinline preload="none" poster="media/bts1-poster.jpg" aria-label="Adrian 与 Kacey 婚礼进场片段"><source data-src="media/bts1.mp4" type="video/mp4"></video></div>
