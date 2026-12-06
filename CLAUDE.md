@@ -25,7 +25,8 @@
 - **Hero 轮播**（`#heroMedia img` + `#heroDots button`，每 6 秒换一张）：加照片时也要加一个点按钮，数量要一样。每张用 `object-position` 调手机裁切。
   - 2026-12-07 现在 4 张：jack-rebecca-stage.jpg（舞台切蛋糕，老板新给的；屏幕上的名字是 AI 修图写错的，已提醒老板）→ march-in.jpg（Wilson & Christie 新人进场、宾客拍手）→ penang-ceremony.jpg → kacey.jpg。
   - 旧的 jack-rebecca-cake.jpg 保留，DEXORA 作品区等地方可能还在用。
-- **真实婚礼**（2026-12-07 更新）共 4 个，按日期由新到旧、左右交替：Wilson & Christie（28.11.2026，雨天换方案，主图 wilson-christie.jpg 新人在老木屋门前，附英文评价）→ Adrian & Kacey（12.09.2026）→ Jack & Rebecca（10.01.2026）→ Penang 海边证婚（还没有日期，先放最后）。Ziliang & Janice 案例老板要求先拿掉（文件在 git 记录 029b0a6 里，可还原）。案例下的新人评价用 `.cap blockquote`；`.wed.wide` 是横版影片用的 3:2 样式，暂时没用到。
+- **真实婚礼**（2026-12-07 更新）共 4 个，按日期由新到旧、左右交替：Wilson & Christie（28.11.2026，雨天换方案，主图 wilson-christie.jpg 新人在老木屋门前，附英文评价）→ Adrian & Kacey（12.09.2026）→ Jack & Rebecca（10.01.2026）→ Penang 海边证婚（还没有日期，先放最后）。Ziliang & Janice 不放案例（老板觉得礼堂场地不够漂亮，跟品牌感觉不配），只把评价放进「新人们说」；影片留给 IG / 小红书 / WhatsApp 跟进用（文件在 git 记录 029b0a6 里）。案例下的新人评价用 `.cap blockquote`；`.wed.wide` 是横版影片用的 3:2 样式，暂时没用到。
+- **新人们说**（2026-12-07）：Adrian & Kacey → Ziliang & Janice → Penang → The Bride。
 - 照片放上来前先压缩（长边约 2000px 以内，JPG 质量约 82）。
 
 ## 电子请柬（E-Invitation）
