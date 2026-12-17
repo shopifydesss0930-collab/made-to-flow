@@ -47,5 +47,6 @@
 - 网址：https://madetoflow-site.shopifydesss0930.workers.dev （还没有自己的域名）。
 
 ## 待处理
+- **动态效果预览（2026-12-17，等老板确认）**：`public/preview/index.html` = 首页 + 新动画（Hero 标题逐行升起、标题遮罩升起、照片像布幕打开、流程 01→05 画线、内容淡入、按钮和选单小细节）。网址 /preview/，有 noindex。老板确认后：把 preview 的 `../media/` 改回 `media/`、拿掉 robots meta，覆盖 `index.html`，再删掉 preview 文件夹。
 - 买域名（候选 madetoflow.com / madetoflowwedding.com，在 Cloudflare 买）→ 之后加 sitemap / robots、Google Search Console、Google Business Profile、Web Analytics。
 - 第一张 Hero 照片如果老板拿到名字正确的版本，就换掉。
