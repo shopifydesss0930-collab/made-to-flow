@@ -47,6 +47,6 @@
 - 网址：https://madetoflow-site.shopifydesss0930.workers.dev （还没有自己的域名）。
 
 ## 待处理
-- **动态效果预览（2026-12-17，等老板确认）**：`public/preview/index.html` = 首页 + 新动画（Hero 标题逐行升起、标题遮罩升起、照片像布幕打开、流程 01→05 画线、内容淡入、按钮和选单小细节）。网址 /preview/，有 noindex。老板确认后：把 preview 的 `../media/` 改回 `media/`、拿掉 robots meta，覆盖 `index.html`，再删掉 preview 文件夹。
+- **V5 新结构预览（2026-12-17，等老板确认）**：`public/preview/index.html`，网址 /preview/（noindex）。老板确认了 7 个区块的新结构：① Hero（加一行「7 年+ 现场经验 · KL · Selangor · Penang · JB」）② Why Made To Flow（合并 Intro + Why，People/Emotions/Flow/Execution 改成一行）③ What We Do（8 项服务合并成 3 项 + 合作 5 步画线）④ Real Weddings（Wilson & Christie 主打 + 3 个小案例，手机左右滑；「新人们说」合并成 4 句短引言）⑤ Behind The Flow（幕后影片 + 5 个时间点 + 团队/关于，深色）⑥ Pricing & FAQ（同一区，FAQ 从 9 题减到 6 题）⑦ Let's Talk（收尾标语 + 4 栏表单，背景 penang-cake.jpg）。动画照 motion-design Premium。长度：电脑约 18→11 屏，手机约 23→14 屏。老板确认后：把 preview 的 `../media/` 改回 `media/`、拿掉 robots meta，覆盖 `index.html`，删掉 preview 文件夹，再更新本文件的「网站结构」。
 - 买域名（候选 madetoflow.com / madetoflowwedding.com，在 Cloudflare 买）→ 之后加 sitemap / robots、Google Search Console、Google Business Profile、Web Analytics。
 - 第一张 Hero 照片如果老板拿到名字正确的版本，就换掉。

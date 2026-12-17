@@ -119,25 +119,6 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
 .hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-top:10px}
 .hero-loc{font-size:11px;letter-spacing:.28em;color:rgba(239,233,223,.7)}
 
-/* intro */
-.intro .grid{display:grid;grid-template-columns:1fr;gap:clamp(36px,6vw,80px);align-items:end}
-@media (min-width:880px){.intro .grid{grid-template-columns:1.05fr 1fr}}
-.intro h2{font-size:clamp(38px,7vw,76px);line-height:1.15}
-.intro h2 .en{display:block;font-size:.5em;color:var(--stone);margin-top:10px;font-weight:500}
-.intro .copy{display:flex;flex-direction:column;gap:20px;min-width:0}
-.pull{font-family:var(--display-cn);font-size:clamp(20px,2.6vw,26px);line-height:1.6;padding-top:24px;border-top:1px solid var(--line);color:var(--ink)}
-
-/* pillars */
-.pillars{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
-@media (min-width:720px){.pillars{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1080px){.pillars{grid-template-columns:repeat(4,1fr)}}
-.pillar{padding:34px 28px 38px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:background .4s,padding .4s}
-@media (min-width:720px){.pillar{padding-right:28px}.pillar+.pillar{padding-left:28px;border-left:1px solid var(--line)}}
-@media (min-width:720px) and (max-width:1079px){.pillar:nth-child(3){padding-left:0;border-left:0}}
-.pillar .word{font-family:var(--display-en);font-size:clamp(34px,4vw,44px);font-weight:500;letter-spacing:.06em;line-height:1}
-.pillar h3{font-size:17px;color:var(--stone);font-family:var(--body);font-weight:600;letter-spacing:.12em}
-.pillar p{color:#5A4E4B;font-size:15px}
-
 /* behind the scenes */
 .bts .grid{display:grid;grid-template-columns:1fr;gap:clamp(40px,6vw,88px)}
 @media (min-width:900px){.bts .grid{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.bts .film{position:sticky;top:100px;align-self:start}}
@@ -156,18 +137,9 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
 .bts-quote{margin-top:22px;padding-top:30px;border-top:1px solid var(--line-dark);font-family:var(--display-cn);font-size:clamp(20px,2.4vw,24px);line-height:1.65}
 .bts-quote .en{display:block;font-size:17px;color:var(--on-dark-muted);margin-top:8px}
 
-/* services */
-.services{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border-block:1px solid var(--line)}
-@media (min-width:640px){.services{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1000px){.services{grid-template-columns:repeat(4,1fr)}}
-.svc{background:var(--paper);padding:30px 24px 34px;display:flex;flex-direction:column;gap:10px;transition:background .35s}
-.svc:hover{background:#FBF8F3}
-.svc .en{font-size:15px;color:var(--stone)}
-.svc h3{font-size:19px}
-.svc p{font-size:14.5px;color:#5A4E4B}
-
 /* process */
 .process{display:grid;grid-template-columns:1fr;counter-reset:s}
+.pstep:first-child{border-top-color:var(--line)}
 @media (min-width:980px){.process{grid-template-columns:repeat(5,1fr);gap:28px}}
 .pstep{display:grid;grid-template-columns:56px 1fr;gap:4px 16px;padding:26px 0;border-top:1px solid var(--line)}
 @media (min-width:980px){.pstep{grid-template-columns:1fr;padding-top:28px}}
@@ -205,47 +177,6 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
   .wed.wide .m1{aspect-ratio:3/2}
 }
 
-/* testimonials */
-.quotes{display:grid;grid-template-columns:1fr;gap:0}
-.q{padding:clamp(40px,6vw,64px) 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:22px}
-@media (min-width:900px){.q{grid-template-columns:220px 1fr;gap:56px}}
-.q .who{display:flex;flex-direction:column;gap:6px}
-.q .who b{font-family:var(--display-en);font-size:24px;font-weight:500;letter-spacing:.06em}
-.q .who span{font-size:11px;letter-spacing:.24em;color:var(--stone);text-transform:uppercase}
-.q blockquote{margin:0;padding-top:.9em;font-family:var(--display-cn);font-size:clamp(19px,2.3vw,25px);line-height:1.85;font-weight:500;color:var(--ink);max-width:30em;position:relative}
-.q blockquote::before{content:"“";position:absolute;left:-.05em;top:-.28em;font-family:var(--display-en);font-size:3.4em;color:var(--sand);line-height:1}
-.q blockquote p+p{margin-top:.8em}
-
-/* about + team */
-.about .grid{display:grid;grid-template-columns:1fr;gap:clamp(40px,6vw,80px)}
-@media (min-width:900px){.about .grid{grid-template-columns:1fr 1fr;align-items:start}}
-.about .copy{display:flex;flex-direction:column;gap:18px;min-width:0}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-block:1px solid var(--line);margin-top:14px}
-.facts div{background:var(--cream);padding:22px 4px 22px 0}
-.facts b{display:block;font-family:var(--display-en);font-size:40px;font-weight:500;line-height:1}
-.facts span{font-size:13px;color:#5A4E4B}
-.team{display:grid;grid-template-columns:1fr;gap:28px;align-items:end}
-@media (min-width:600px){.team{grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}}
-.member{display:flex;flex-direction:column;gap:14px}
-.member .ph{aspect-ratio:3/4;border-radius:3px;overflow:hidden;background:var(--sand)}
-.member .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.member b{font-family:var(--display-en);font-size:26px;font-weight:500;letter-spacing:.08em}
-.member span{font-size:11px;letter-spacing:.24em;color:var(--stone);text-transform:uppercase;display:block}
-.team-note{display:flex;flex-direction:column;gap:14px;color:#5A4E4B;font-size:15px;min-width:0}
-.team-note h3{color:var(--ink)}
-.team-note ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.team-note li{padding-left:22px;position:relative}
-.team-note li::before{content:"";position:absolute;left:0;top:.85em;width:12px;height:1px;background:var(--espresso)}
-
-/* pricing */
-.price .grid{display:grid;grid-template-columns:1fr;gap:clamp(40px,6vw,80px)}
-@media (min-width:900px){.price .grid{grid-template-columns:1fr 1fr;align-items:start}}
-.factors{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.factors li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--display-cn);font-size:18px}
-.factors li .en{font-size:16px;color:var(--stone);white-space:nowrap}
-.include{display:flex;flex-direction:column;gap:14px;min-width:0}
-.include p{color:#5A4E4B}
-
 /* faq */
 .faq{border-top:1px solid var(--line);max-width:860px}
 .faq details{border-bottom:1px solid var(--line)}
@@ -270,15 +201,6 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
 .direct span{color:var(--stone);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .direct a b,.direct div b{font-weight:600}
 .copy-btn{background:none;border:0;padding:0;font:inherit;color:var(--stone);text-decoration:underline;cursor:pointer;font-size:13px}
-
-/* closing */
-.closing{position:relative;overflow:hidden;color:var(--on-dark);padding-block:clamp(110px,16vw,190px)}
-.closing .bg{position:absolute;inset:0}
-.closing .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.closing::after{content:"";position:absolute;inset:0;background:rgba(42,21,20,.72)}
-.closing .wrap{position:relative;z-index:1;display:flex;flex-direction:column;gap:26px;align-items:flex-start}
-.closing h2{font-size:clamp(32px,6vw,64px);line-height:1.35}
-.closing .en{font-size:clamp(20px,2.4vw,26px);color:rgba(239,233,223,.8)}
 
 /* footer */
 footer{background:var(--ink);color:var(--on-dark);padding-block:72px calc(110px + env(safe-area-inset-bottom,0px))}
@@ -354,6 +276,120 @@ footer a:hover{text-decoration:underline}
   .btn:hover{transform:translateY(-2px)}
   .btn:active{transform:translateY(0);transition-duration:120ms}
 }
+/* ===== v5 structure (2026-12-17): 7 sections ===== */
+.hero-side{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.hero::after{background:linear-gradient(180deg,rgba(30,13,12,.55) 0%,rgba(30,13,12,.1) 30%,rgba(30,13,12,.45) 58%,rgba(30,13,12,.9) 100%)}
+
+/* 2 why */
+.why-grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,5vw,72px);align-items:end}
+@media (min-width:900px){.why-grid{grid-template-columns:1.25fr 1fr}}
+.why h2{font-size:clamp(34px,5.4vw,62px);line-height:1.3}
+.why-head{display:flex;flex-direction:column;gap:18px}
+.why-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.why-copy .sig{font-size:clamp(20px,2.4vw,26px);color:var(--stone);padding-top:18px;border-top:1px solid var(--line)}
+.words{list-style:none;margin:clamp(56px,8vw,96px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}
+@media (min-width:900px){.words{grid-template-columns:repeat(4,1fr);gap:32px}}
+.words li{padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.words .w{font-family:var(--display-en);font-size:clamp(28px,3.2vw,38px);font-weight:500;letter-spacing:.05em;line-height:1.1}
+.words b{font-size:13px;letter-spacing:.2em;color:var(--stone);font-weight:600}
+.words p{font-size:14.5px;color:#5A4E4B}
+
+/* 3 what we do */
+.svc3{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+@media (min-width:900px){.svc3{grid-template-columns:repeat(3,1fr)}}
+.svc3 article{padding:34px 0 38px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+@media (min-width:900px){.svc3 article{padding:40px 36px 44px;border-bottom:0}.svc3 article:first-child{padding-left:0}.svc3 article+article{border-left:1px solid var(--line)}}
+.svc3 .num{font-family:var(--display-en);font-size:15px;letter-spacing:.2em;color:var(--stone)}
+.svc3 .en{font-size:17px;color:var(--stone)}
+.svc3 h3{font-size:clamp(22px,2.4vw,26px)}
+.svc3 p{font-size:15px;color:#5A4E4B}
+.tags{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:12px;letter-spacing:.06em;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.flow-head{display:flex;flex-direction:column;gap:8px;margin:clamp(64px,9vw,110px) 0 22px}
+.flow-head h3{font-size:clamp(22px,2.6vw,28px)}
+
+/* 4 real weddings */
+@media (prefers-reduced-motion:no-preference){.case:nth-child(2) .reveal,.case:nth-child(2) .reveal>*{transition-delay:.12s}.case:nth-child(3) .reveal,.case:nth-child(3) .reveal>*{transition-delay:.24s}}
+.wed.feature{margin-bottom:clamp(72px,10vw,120px)}
+.cases{display:grid;grid-template-columns:1fr;gap:56px}
+@media (min-width:760px){.cases{grid-template-columns:repeat(3,1fr);gap:32px}}
+.case{display:flex;flex-direction:column;gap:8px;min-width:0}
+.case .ph{aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:var(--cream);margin-bottom:12px}
+.case .ph img,.case .ph video{width:100%;height:100%;object-fit:cover}
+.case:nth-child(2){margin-top:0}
+@media (min-width:760px){.case:nth-child(2){margin-top:72px}}
+.case .meta{font-size:11px;letter-spacing:.26em;color:var(--stone);text-transform:uppercase}
+.case .names{font-family:var(--display-en);font-size:clamp(26px,2.6vw,32px);font-weight:500;letter-spacing:.05em;line-height:1.15}
+.case .names.cn{font-family:var(--display-cn);font-size:24px}
+.case p{font-size:14.5px;color:#5A4E4B}
+.case blockquote{margin:8px 0 0;padding-left:14px;border-left:1px solid var(--sand);font-family:var(--display-cn);font-size:15px;line-height:1.8;color:var(--ink)}
+.voices{margin-top:clamp(72px,10vw,120px);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,82%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scrollbar-width:none}
+.voices::-webkit-scrollbar{display:none}
+@media (min-width:900px){.voices{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;margin-inline:0;padding-inline:0;gap:28px}}
+.voices figure{margin:0;scroll-snap-align:start;padding:28px 0 0;border-top:1px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.voices blockquote{margin:0;font-family:var(--display-cn);font-size:16.5px;line-height:1.85;font-weight:500}
+.voices blockquote::before{content:"“";display:block;font-family:var(--display-en);font-size:46px;line-height:.6;color:var(--sand);margin-bottom:6px}
+.voices figcaption{font-size:11px;letter-spacing:.22em;color:var(--stone);text-transform:uppercase}
+
+/* 5 behind the flow (dark) */
+.crew{display:grid;grid-template-columns:1fr;gap:clamp(36px,5vw,72px);margin-top:clamp(80px,11vw,130px);padding-top:clamp(56px,8vw,90px);border-top:1px solid var(--line-dark);align-items:center}
+@media (min-width:900px){.crew{grid-template-columns:1fr 1fr}}
+.crew-ph{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.crew-ph .ph{border-radius:3px;overflow:hidden;background:#3a2422}
+.crew-ph .a{aspect-ratio:3/4}
+.crew-ph .b{aspect-ratio:3/4;margin-bottom:-40px}
+.crew-ph img{width:100%;height:100%;object-fit:cover}
+.crew-ph .a img{object-position:50% 20%}
+.crew-copy{display:flex;flex-direction:column;gap:16px;min-width:0}
+.crew-copy h3{font-size:clamp(24px,3vw,32px)}
+.crew-copy p{color:var(--on-dark-muted)}
+.crew .facts{display:grid;grid-template-columns:1fr 1fr;gap:0;border-block:1px solid var(--line-dark);margin-top:6px}
+.crew .facts div{padding:20px 12px 20px 0}
+.crew .facts div+div{padding-left:20px;border-left:1px solid var(--line-dark)}
+.crew .facts b{display:block;font-family:var(--display-en);font-size:38px;font-weight:500;line-height:1;color:var(--on-dark)}
+.crew .facts span{font-size:13px;color:var(--on-dark-muted)}
+.crew .who{font-size:13px;letter-spacing:.14em}
+.crew .who b{font-family:var(--display-en);font-size:22px;letter-spacing:.06em;font-weight:500;color:var(--on-dark)}
+
+/* 6 pricing & faq */
+.price .grid{display:grid;grid-template-columns:1fr;gap:clamp(48px,6vw,88px)}
+@media (min-width:960px){.price .grid{grid-template-columns:.9fr 1.1fr;align-items:start}.price-copy{position:sticky;top:110px}}
+.price-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.price-copy p{color:#5A4E4B}
+.price-copy .factors{font-size:14px;line-height:1.9;padding:16px 0;border-block:1px solid var(--line);color:var(--ink)}
+.price-copy .factors span{display:block;font-size:11px;letter-spacing:.22em;color:var(--stone);font-weight:600;margin-bottom:4px}
+.faq-wrap{display:flex;flex-direction:column;gap:18px;min-width:0}
+.faq{max-width:none}
+
+/* phone: shorter page */
+@media (max-width:759px){
+  .cases{grid-auto-flow:column;grid-auto-columns:80%;grid-template-columns:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);padding-bottom:6px;scrollbar-width:none}
+  .cases::-webkit-scrollbar{display:none}
+  .case{scroll-snap-align:start}
+  .bts .film{aspect-ratio:4/5;max-width:none}
+  .crew .facts b{font-size:30px}
+  .tl .step{padding-bottom:28px}
+}
+.swipe-hint{display:none;font-size:11px;letter-spacing:.2em;color:var(--stone);text-transform:uppercase;margin-top:14px}
+@media (max-width:759px){.swipe-hint{display:block}}
+
+/* 7 let's talk */
+.talk{position:relative;overflow:hidden;color:var(--on-dark)}
+.talk .bg{position:absolute;inset:0}
+.talk .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.talk::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,21,20,.82),rgba(42,21,20,.9))}
+.talk .grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:clamp(40px,6vw,80px);align-items:center}
+@media (min-width:960px){.talk .grid{grid-template-columns:1.05fr .95fr}}
+.talk-copy{display:flex;flex-direction:column;gap:22px;min-width:0}
+.talk h2{font-size:clamp(30px,4.6vw,54px);line-height:1.35}
+.talk .en{font-size:clamp(19px,2.2vw,24px);color:rgba(239,233,223,.8)}
+.talk .eyebrow{color:var(--on-dark-muted)}
+.talk .direct{border-top-color:var(--line-dark)}
+.talk .direct span,.talk .copy-btn{color:var(--on-dark-muted)}
+.form.card{background:var(--paper);color:var(--ink);padding:clamp(26px,4vw,40px);border-radius:4px}
+.form-title{grid-column:1/-1;font-family:var(--display-cn);font-size:20px;line-height:1.5;font-weight:500;margin-bottom:6px}
+.form .hint{font-size:13px;color:var(--stone)}
+
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--on-dark);padding:10px 16px;border-radius:10px;font-size:14px;z-index:40}
 </style>
 </head>
@@ -367,30 +403,29 @@ footer a:hover{text-decoration:underline}
       <span>MADE TO FLOW</span>
     </a>
     <nav class="links" aria-label="主选单">
-      <a href="#work">真实婚礼</a>
       <a href="#services">服务</a>
+      <a href="#work">真实婚礼</a>
       <a href="#behind">幕后</a>
-      <a href="#about">关于我们</a>
-      <a href="#contact">联络</a>
+      <a href="#pricing">报价与问题</a>
       <a class="btn btn-nav wa-link" href="#" target="_blank" rel="noopener">预约咨询</a>
     </nav>
     <button class="burger" id="burger" aria-label="打开选单" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
 </header>
 <div class="menu" id="menu" hidden>
-  <a class="m" href="#work">真实婚礼 <small>Work</small></a>
-  <a class="m" href="#services">服务 <small>Services</small></a>
-  <a class="m" href="#behind">幕后 <small>Experience</small></a>
-  <a class="m" href="#about">关于我们 <small>About</small></a>
-  <a class="m" href="#contact">联络 <small>Contact</small></a>
+  <a class="m" href="#services">服务 <small>What we do</small></a>
+  <a class="m" href="#work">真实婚礼 <small>Real weddings</small></a>
+  <a class="m" href="#behind">幕后 <small>Behind the flow</small></a>
+  <a class="m" href="#pricing">报价与问题 <small>Pricing &amp; FAQ</small></a>
+  <a class="m" href="#contact">联络 <small>Let's talk</small></a>
   <a class="btn btn-light wa-link" href="#" target="_blank" rel="noopener">WhatsApp 咨询档期</a>
 </div>
 
 <main id="top">
-<!-- ============ HERO ============ -->
+<!-- ============ 1. HERO ============ -->
 <section class="hero">
   <div class="hero-media" id="heroMedia">
-    <img class="on" src="../media/march-in.jpg" alt="新人在宾客掌声中进场" style="object-position:48% 62%" fetchpriority="high">
+    <img class="on" src="../media/march-in.jpg" alt="Wilson 与 Christie 在宾客掌声中进场" style="object-position:48% 62%" fetchpriority="high">
     <img src="../media/penang-ceremony.jpg" alt="Penang 海边的户外证婚仪式" style="object-position:50% 52%">
     <img src="../media/kacey.jpg" alt="Adrian 与 Kacey 在宴会厅里相拥" style="object-position:50% 40%">
     <img src="../media/jack-rebecca-stage.jpg" alt="Jack 与 Rebecca 在舞台灯光下切蛋糕" style="object-position:50% 55%">
@@ -404,50 +439,117 @@ footer a:hover{text-decoration:underline}
         <a class="btn btn-light wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>WhatsApp 咨询档期</a>
         <a class="btn btn-ghost-light" href="#work">看真实婚礼</a>
       </div>
-      <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start"><div class="hero-dots" id="heroDots" role="group" aria-label="切换封面照片"><button aria-label="照片 1" aria-current="true"></button><button aria-label="照片 2"></button><button aria-label="照片 3"></button><button aria-label="照片 4"></button></div><div class="hero-loc">KUALA LUMPUR · WEST MALAYSIA</div></div>
+      <div class="hero-side"><div class="hero-dots" id="heroDots" role="group" aria-label="切换封面照片"><button aria-label="照片 1" aria-current="true"></button><button aria-label="照片 2"></button><button aria-label="照片 3"></button><button aria-label="照片 4"></button></div><div class="hero-loc">7 年+ 现场经验 · KL · Selangor · Penang · JB</div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ INTRO ============ -->
-<section class="intro">
-  <div class="wrap grid">
-    <h2 class="rise">你的婚礼。<br>我们的 Flow。<span class="en">Your wedding. Our flow.</span></h2>
-    <div class="copy rise">
-      <p class="lede">顺利的婚礼，不是靠运气。</p>
-      <p class="lede">每一次准时的进场、刚刚好的致辞、动人的瞬间和无缝的转场背后，都有一套需要被设计、被协调、被执行的流程。</p>
-      <p class="lede">Made To Flow 在幕后处理这些细节，让你们可以全心在场。</p>
-      <p class="pull">你不应该在自己的婚礼上，<br>管理自己的婚礼。</p>
+<!-- ============ 2. WHY MADE TO FLOW ============ -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="why-head">
+        <div class="eyebrow rise">Why Made To Flow</div>
+        <h2>你不应该<br>在自己的婚礼上，<br>管理自己的婚礼。</h2>
+      </div>
+      <div class="why-copy rise">
+        <p class="lede">顺利的婚礼，不是靠运气。每一次准时的进场、刚刚好的致辞和无缝的转场背后，都有一套被设计、被协调、被执行的流程。</p>
+        <p class="lede">我们不是 Wedding Planner。你已经订好的场地、MC、乐队、摄影和布置，由我们串成一场顺顺走完的婚礼。</p>
+        <p class="en sig">Your wedding. Our flow.</p>
+      </div>
     </div>
+    <ol class="words">
+      <li class="rise"><span class="w">People</span><b>人</b><p>先了解你们、家人和每一位 vendor。</p></li>
+      <li class="rise"><span class="w">Emotions</span><b>情绪</b><p>守住最重要的那几个瞬间。</p></li>
+      <li class="rise"><span class="w">Flow</span><b>流程</b><p>谁在什么时候，往哪里走。</p></li>
+      <li class="rise"><span class="w">Execution</span><b>执行</b><p>写在纸上的计划，真的发生。</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- ============ WHY ============ -->
-<section class="tint" id="why">
+<!-- ============ 3. WHAT WE DO ============ -->
+<section class="tint do" id="services">
   <div class="wrap">
     <div class="sec-head rise">
-      <div class="eyebrow">Why Made To Flow</div>
-      <h2>不只是统筹。</h2>
+      <div class="eyebrow">What we do</div>
+      <h2>我们负责的事。</h2>
+      <p class="lede">从婚礼前的流程设计，到当天每一个 cue。</p>
     </div>
-    <div class="pillars">
-      <div class="pillar rise"><div class="word">People</div><h3>人</h3><p>先了解你们、家人和每一位 vendor，才知道流程该怎么走。</p></div>
-      <div class="pillar rise"><div class="word">Emotions</div><h3>情绪</h3><p>守住最重要的那几个瞬间，让它们在对的时间发生。</p></div>
-      <div class="pillar rise"><div class="word">Flow</div><h3>流程</h3><p>设计婚礼的每一段怎么衔接、谁在什么时候往哪里走。</p></div>
-      <div class="pillar rise"><div class="word">Execution</div><h3>执行</h3><p>婚礼当天，确保写在纸上的计划，真的发生。</p></div>
+    <div class="svc3">
+      <article class="rise"><span class="num">I</span><span class="en">Wedding Flow Design</span><h3>婚前流程设计</h3><p>设计整场婚礼怎么走：从迎宾到送客的顺序、细到分钟的 timeline、节目流程和宾客动线，还有 rehearsal 安排。</p><ul class="tags"><li>Timeline</li><li>节目流程</li><li>宾客动线</li></ul></article>
+      <article class="rise"><span class="num">II</span><span class="en">Wedding Day Coordination</span><h3>婚礼当天统筹</h3><p>从布置进场到最后一道菜，全程控场。进场音乐、灯光、视频、致辞和敬酒，每一个 cue 都由我们 call。</p><ul class="tags"><li>全程控场</li><li>Cue Calling</li><li>分工清楚的团队</li></ul></article>
+      <article class="rise"><span class="num">III</span><span class="en">Vendors &amp; Plan B</span><h3>Vendor 协调与突发状况</h3><p>婚礼前跟场地、MC、乐队、摄影、化妆和布置对好时间。vendor 迟到、流程临时改动、下雨要转 Plan B，我们在幕后处理。</p><ul class="tags"><li>Vendor 协调</li><li>突发状况</li><li>Plan B</li></ul></article>
+    </div>
+    <div class="flow-head rise"><span class="eyebrow">From plan to flow</span><h3>从计划，到顺顺地走完。</h3></div>
+    <div class="process">
+      <div class="pstep"><span class="n">01</span><span class="en">Understand</span><h3>了解</h3><p>你们的婚礼、场地、vendor，还有最重要的是什么。</p></div>
+      <div class="pstep"><span class="n">02</span><span class="en">Design</span><h3>设计</h3><p>流程、timeline、节目和分工。</p></div>
+      <div class="pstep"><span class="n">03</span><span class="en">Coordinate</span><h3>协调</h3><p>婚礼前跟每一位 vendor 对好流程。</p></div>
+      <div class="pstep"><span class="n">04</span><span class="en">Execute</span><h3>执行</h3><p>当天控流程、call cue、处理突发状况。</p></div>
+      <div class="pstep last"><span class="n">05</span><span class="en">You enjoy</span><h3>你只管享受</h3><p>不用再想"接下来是什么"。</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ BEHIND THE SCENES ============ -->
+<!-- ============ 4. REAL WEDDINGS ============ -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <div class="eyebrow">Real weddings. Real moments.</div>
+      <h2>真实的婚礼，<br>真实的瞬间。</h2>
+    </div>
+    <article class="wed feature">
+      <div class="reveal m1"><img src="../media/wilson-christie.jpg" alt="Wilson 与 Christie 在老木屋门前" loading="lazy"></div>
+      <div class="reveal m2"><img src="../media/wilson-christie-table.jpg" alt="Wilson 与 Christie 的迎宾桌，婚纱照与留言卡" loading="lazy"></div>
+      <div class="cap rise">
+        <div class="meta">28.11.2026 · Rain Plan B</div>
+        <div class="names">Wilson &amp; Christie</div>
+        <p>婚礼当天突然下雨，原本的安排要全部重来。我们和场地、布置、司仪一起临时换方案，重新排好宾客动线，新人照样笑着走完进场。</p>
+        <blockquote>We honestly didn't know what to do when the rain hit, but the team pulled everything together. Desmond, our coordinator, was such a big help.<span>— Wilson &amp; Christie</span></blockquote>
+      </div>
+    </article>
+    <div class="cases">
+      <article class="case">
+        <div class="reveal ph"><img src="../media/kacey.jpg" alt="Adrian 与 Kacey 在宴会厅" loading="lazy"></div>
+        <div class="meta">12.09.2026 · Kuala Lumpur</div>
+        <div class="names">Adrian &amp; Kacey</div>
+        <p>宴会厅婚礼。从婚前流程到进场、节目和气球落下的那一刻，全程由我们统筹。</p>
+        <blockquote>很多事情我甚至还来不及担心，你们已经帮我们想好了、安排好了，让我们这对新人可以真正放下心来，安心享受属于我们的这一天。</blockquote>
+      </article>
+      <article class="case">
+        <div class="reveal ph"><video class="lazy-video" muted loop playsinline preload="none" poster="../media/bts2-poster.jpg" aria-label="Jack 与 Rebecca 婚礼当天片段"><source data-src="../media/bts2.mp4" type="video/mp4"></video></div>
+        <div class="meta">10.01.2026 · Ballroom</div>
+        <div class="names">Jack &amp; Rebecca</div>
+        <p>中式褂皇进场、灯光、乐队、敬酒，几十个 cue 在同一个晚上完成。</p>
+      </article>
+      <article class="case">
+        <div class="reveal ph"><img src="../media/penang-ceremony.jpg" alt="Penang 海边的户外证婚仪式" loading="lazy"></div>
+        <div class="meta">Penang · Outdoor</div>
+        <div class="names cn">海边证婚</div>
+        <p>户外婚礼要看天气、看日光，也要顾好宾客。我们从 KL 北上，把证婚、切蛋糕和宾客动线一一接好。</p>
+        <blockquote>婚礼当天不管遇到什么小状况，你们都能马上处理好，让我们可以真正放松、好好享受属于我们的那一天。</blockquote>
+      </article>
+    </div>
+    <p class="swipe-hint">左右滑动看更多 →</p>
+    <div class="voices" id="words" aria-label="新人们说">
+      <figure class="rise"><blockquote>现在婚礼结束了，回头看，真的觉得 Wedding Coordinator 是一场婚礼里非常非常重要的存在。</blockquote><figcaption>Adrian &amp; Kacey</figcaption></figure>
+      <figure class="rise"><blockquote>从前期沟通到婚礼当天，整个过程都让人非常安心，信息回复从来没有慢过。</blockquote><figcaption>Penang · 外地婚礼</figcaption></figure>
+      <figure class="rise"><blockquote>幸好最后有叫你们来帮忙，你们接手后，我这边的压力减轻了不少，东西都安排好好。昨天的婚礼都很顺利。</blockquote><figcaption>The Bride · 婚礼隔天的 WhatsApp</figcaption></figure>
+      <figure class="rise"><blockquote>整個過程都很好，謝謝你們，讓我的婚禮圓滿結束。</blockquote><figcaption>Ziliang &amp; Janice · Gemencheh</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. BEHIND THE FLOW ============ -->
 <section class="dark bts" id="behind">
   <div class="wrap">
     <div class="sec-head rise">
-      <div class="eyebrow">The details you don't see</div>
+      <div class="eyebrow">Behind the flow</div>
       <h2>你看不到的细节。</h2>
       <p class="lede">一场婚礼当天，有几十件事在同一时间发生。你在台前享受，我们在幕后对时间。</p>
     </div>
     <div class="grid">
-      <figure class="film" style="margin:0">
+      <figure class="film reveal" style="margin:0">
         <video class="lazy-video" muted loop playsinline preload="none" poster="../media/bts1-poster.jpg" aria-label="Adrian 与 Kacey 婚礼当天的幕后片段"><source data-src="../media/bts1.mp4" type="video/mp4"></video>
         <figcaption>BEHIND THE SCENES · ADRIAN &amp; KACEY</figcaption>
       </figure>
@@ -456,259 +558,90 @@ footer a:hover{text-decoration:underline}
           <span class="fill" id="tlFill"></span>
           <div class="step"><time>3:00 PM</time><b>布置进场</b><p>对照平面图检查舞台、桌位、走道和签到区。</p></div>
           <div class="step"><time>5:00 PM</time><b>乐队 Sound Check</b><p>确认每一首进场音乐的版本、起点和音量。</p></div>
-          <div class="step"><time>6:30 PM</time><b>Cocktail 迎宾</b><p>安排宾客动线，提醒家人和伴郎伴娘就位。</p></div>
           <div class="step"><time>7:30 PM</time><b>第一次进场</b><p>同一秒 cue 音乐、灯光、MC 和摄影。</p></div>
           <div class="step"><time>8:45 PM</time><b>致辞与敬酒</b><p>致辞的人提前在台边待命，麦克风已经测好。</p></div>
-          <div class="step"><time>9:30 PM</time><b>乐队表演</b><p>跟厨房对好上菜节奏，节目不被打断。</p></div>
           <div class="step"><time>10:20 PM</time><b>最后一道菜</b><p>准备送客流程、最后的合照和 vendor 撤场。</p></div>
         </div>
         <p class="bts-quote rise">顺利的婚礼不代表什么都没发生，<br>只是你不需要去处理。<span class="en">A smooth wedding doesn't mean nothing happened. It means you didn't have to deal with it.</span></p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ SERVICES ============ -->
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head rise">
-      <div class="eyebrow">What we take care of</div>
-      <h2>我们负责的事。</h2>
-      <p class="lede">从婚礼前的流程设计，到当天每一个 cue。你已经订好的 vendor，我们帮你串起来。</p>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="services">
-      <div class="svc rise"><span class="en">Wedding Flow Design</span><h3>婚礼流程设计</h3><p>设计整场婚礼的顺序和移动方式，从迎宾到送客。</p></div>
-      <div class="svc rise"><span class="en">Wedding Day Coordination</span><h3>婚礼当天统筹</h3><p>从布置进场到最后一个节目，全程控场。</p></div>
-      <div class="svc rise"><span class="en">Vendor Coordination</span><h3>Vendor 协调</h3><p>跟场地、MC、乐队、摄影、化妆和布置对好时间和流程。</p></div>
-      <div class="svc rise"><span class="en">Timeline &amp; Programme</span><h3>Timeline 与节目流程</h3><p>一份实际可执行、细到分钟的婚礼 timeline。</p></div>
-      <div class="svc rise"><span class="en">Cue Calling</span><h3>Cue Calling</h3><p>进场音乐、灯光、视频、致辞和敬酒，每一个 cue 都由我们 call。</p></div>
-      <div class="svc rise"><span class="en">Guest Flow</span><h3>宾客动线</h3><p>让宾客知道该去哪里、接下来会发生什么。</p></div>
-      <div class="svc rise"><span class="en">Crisis Management</span><h3>突发状况处理</h3><p>vendor 迟到、流程临时改动，我们在幕后冷静处理。</p></div>
-      <div class="svc rise"><span class="en">Plan B Execution</span><h3>Plan B 执行</h3><p>事情没有照计划走的时候，备案已经准备好。</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROCESS ============ -->
-<section class="tint">
-  <div class="wrap">
-    <div class="sec-head rise">
-      <div class="eyebrow">From plan to flow</div>
-      <h2>从计划，到顺顺地走完。</h2>
-    </div>
-    <div class="process">
-      <div class="pstep"><span class="n">01</span><span class="en">Understand</span><h3>了解</h3><p>了解你们的婚礼、场地、vendor，还有对你们最重要的是什么。</p></div>
-      <div class="pstep"><span class="n">02</span><span class="en">Design</span><h3>设计</h3><p>设计婚礼流程、timeline、节目和分工。</p></div>
-      <div class="pstep"><span class="n">03</span><span class="en">Coordinate</span><h3>协调</h3><p>婚礼前跟每一位 vendor 对好流程，把所有东西准备好。</p></div>
-      <div class="pstep"><span class="n">04</span><span class="en">Execute</span><h3>执行</h3><p>婚礼当天，我们控流程、call cue、处理 vendor 和突发状况。</p></div>
-      <div class="pstep last"><span class="n">05</span><span class="en">You enjoy</span><h3>你只管享受</h3><p>不用再想"接下来是什么"。你只需要好好在场。</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ REAL WEDDINGS ============ -->
-<section id="work">
-  <div class="wrap">
-    <div class="sec-head rise">
-      <div class="eyebrow">Real weddings. Real moments.</div>
-      <h2>真实的婚礼，<br>真实的瞬间。</h2>
-    </div>
-    <div class="work">
-      <article class="wed">
-        <div class="reveal m1"><img src="../media/wilson-christie.jpg" alt="Wilson 与 Christie 在老木屋门前" loading="lazy"></div>
-        <div class="reveal m2"><img src="../media/wilson-christie-table.jpg" alt="Wilson 与 Christie 的迎宾桌，婚纱照与留言卡" loading="lazy"></div>
-        <div class="cap rise">
-          <div class="meta">28.11.2026 · Rain Plan B</div>
-          <div class="names">Wilson &amp; Christie</div>
-          <p>婚礼当天突然下雨，原本的安排要全部重来。我们和场地、布置、司仪一起临时换方案，重新排好宾客动线，新人照样笑着走完进场。</p>
-          <blockquote>We honestly didn't know what to do when the rain hit, but the team pulled everything together. Desmond, our coordinator, was such a big help.<span>— Wilson &amp; Christie</span></blockquote>
-        </div>
-      </article>
-      <article class="wed flip">
-        <div class="reveal m1"><img src="../media/kacey.jpg" alt="Adrian 与 Kacey 在宴会厅" loading="lazy"></div>
-        <div class="reveal m2"><video class="lazy-video" muted loop playsinline preload="none" poster="../media/bts1-poster.jpg" aria-label="Adrian 与 Kacey 婚礼进场片段"><source data-src="../media/bts1.mp4" type="video/mp4"></video></div>
-        <div class="cap rise">
-          <div class="meta">12.09.2026 · Kuala Lumpur</div>
-          <div class="names">Adrian &amp; Kacey</div>
-          <p>宴会厅婚礼。从婚前流程到当天的进场、节目和气球落下的那一刻，全程由我们统筹。</p>
-        </div>
-      </article>
-      <article class="wed">
-        <div class="reveal m1"><video class="lazy-video" muted loop playsinline preload="none" poster="../media/bts2-poster.jpg" aria-label="Jack 与 Rebecca 婚礼当天片段"><source data-src="../media/bts2.mp4" type="video/mp4"></video></div>
-        <div class="reveal m2"><img src="../media/jack-rebecca.jpg" alt="Jack 与 Rebecca 和统筹团队合照" loading="lazy"></div>
-        <div class="cap rise">
-          <div class="meta">10.01.2026 · Ballroom</div>
-          <div class="names">Jack &amp; Rebecca</div>
-          <p>中式褂皇进场、灯光、乐队、敬酒，几十个 cue 在同一个晚上完成。</p>
-        </div>
-      </article>
-      <article class="wed flip">
-        <div class="reveal m1"><img src="../media/penang-ceremony.jpg" alt="Penang 海边的户外证婚仪式" loading="lazy"></div>
-        <div class="reveal m2"><img src="../media/penang-cake.jpg" alt="新人在海边切蛋糕" loading="lazy"></div>
-        <div class="cap rise">
-          <div class="meta">Penang · Outdoor</div>
-          <div class="names cn">海边证婚</div>
-          <p>户外婚礼要看天气、看日光，也要顾好宾客。我们从 KL 北上，把证婚、切蛋糕和宾客动线一一接好。</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TESTIMONIALS ============ -->
-<section class="tint" id="words">
-  <div class="wrap">
-    <div class="sec-head rise">
-      <div class="eyebrow">Words from our couples</div>
-      <h2>新人们说。</h2>
-    </div>
-    <div class="quotes">
-      <div class="q rise">
-        <div class="who"><b>Adrian &amp; Kacey</b><span>12.09.2026 · Kuala Lumpur</span></div>
-        <blockquote><p>很多事情我甚至还来不及担心，你们已经帮我们想好了、安排好了，让我们这对新人可以真正放下心来，安心享受属于我们的这一天。</p><p>现在婚礼结束了，回头看，真的觉得 Wedding Coordinator 是一场婚礼里非常非常重要的存在。</p></blockquote>
+    <div class="crew" id="about">
+      <div class="crew-ph">
+        <div class="reveal ph a"><img src="../media/desmond.jpg" alt="Desmond，Made To Flow Team Leader" loading="lazy"></div>
+        <div class="reveal ph b"><img src="../media/jack-rebecca.jpg" alt="统筹团队与 Jack 和 Rebecca 合照" loading="lazy"></div>
       </div>
-      <div class="q rise">
-        <div class="who"><b>Ziliang &amp; Janice</b><span>17.10.2026 · Gemencheh</span></div>
-        <blockquote><p>整個過程都很好，謝謝你們，讓我的婚禮圓滿結束。</p></blockquote>
-      </div>
-      <div class="q rise">
-        <div class="who"><b>Penang</b><span>新人 · 外地婚礼</span></div>
-        <blockquote><p>从前期沟通到婚礼当天，整个过程都让人非常安心，信息回复从来没有慢过。</p><p>婚礼当天不管遇到什么小状况，你们都能马上处理好，让我们可以真正放松、好好享受属于我们的那一天。</p></blockquote>
-      </div>
-      <div class="q rise">
-        <div class="who"><b>The Bride</b><span>婚礼隔天的 WhatsApp</span></div>
-        <blockquote><p>幸好最后有叫你们来帮忙，你们接手后，我这边的压力减轻了不少，东西都安排好好。昨天的婚礼都很顺利。</p></blockquote>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ABOUT ============ -->
-<section class="about" id="about">
-  <div class="wrap grid">
-    <div class="copy rise">
-      <div class="eyebrow">Built from experience</div>
-      <h2>从现场经验<br>长出来的品牌。</h2>
-      <p class="lede">Made To Flow 是一个年轻的品牌，建立在多年真实的婚礼与宴会现场经验上。</p>
-      <p class="lede">我们从宴会厅的第一线做起，从服务、督导到婚礼统筹，看过婚礼在幕后真正发生的每一件事：哪里最容易卡住，哪个环节最容易出错。</p>
-      <p class="lede">今天，我们把这些经验整理成清楚的 SOP、分工和工具，让每一场婚礼都有一套可以依靠的流程。</p>
-      <div class="facts">
-        <div><b>7 年+</b><span>婚礼与宴会现场经验</span></div>
-        <div><b>West MY</b><span>KL、Selangor、Penang、JB 都去过</span></div>
-      </div>
-    </div>
-    <div class="team rise" aria-labelledby="teamTitle">
-      <div class="member">
-        <div class="ph reveal"><img src="../media/desmond.jpg" alt="Desmond" loading="lazy"></div>
-        <div><b>Desmond</b><span>Team Leader</span></div>
-      </div>
-      <div class="team-note">
+      <div class="crew-copy rise">
         <div class="eyebrow">People behind the flow</div>
-        <h3 id="teamTitle">流程背后的人。</h3>
-        <p>婚礼当天，你见到的是一个分工清楚的团队，不是临时找来的帮手。</p>
-        <ul>
-          <li>熟悉宴会厅和户外婚礼的运作</li>
-          <li>按照同一套 timeline 和 cue sheet 执行</li>
-          <li>婚礼前就跟你的 vendor 对好流程</li>
-        </ul>
+        <h3>从现场经验长出来的品牌。</h3>
+        <p>我们从宴会厅的第一线做起，从服务、督导到婚礼统筹，看过婚礼在幕后真正发生的每一件事。今天，我们把这些经验整理成清楚的 SOP、分工和工具。婚礼当天，你见到的是一个分工清楚的团队，不是临时找来的帮手。</p>
+        <div class="facts">
+          <div><b>7 年+</b><span>婚礼与宴会现场经验</span></div>
+          <div><b>West MY</b><span>KL、Selangor、Penang、JB 都去过</span></div>
+        </div>
+        <p class="who"><b>Desmond</b> · Team Leader</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ PRICING ============ -->
+<!-- ============ 6. PRICING & FAQ ============ -->
 <section class="tint price" id="pricing">
   <div class="wrap grid">
-    <div class="rise">
-      <div class="sec-head" style="margin-bottom:28px">
-        <div class="eyebrow">Designed around your wedding</div>
-        <h2>按你的婚礼来报价。</h2>
-      </div>
-      <div class="include">
-        <p class="lede">每一场婚礼都不一样，所以我们不拿固定配套来套你。了解你的婚礼之后，我们会给你一份清楚的专属报价。</p>
-        <p>报价包含婚前统筹和婚礼当天执行，付款分阶段进行，跟着婚前统筹的进度走。</p>
-        <div class="btns" style="margin-top:8px"><a class="btn btn-solid wa-quote" href="#" target="_blank" rel="noopener">获取专属报价</a></div>
-      </div>
+    <div class="price-copy rise">
+      <div class="eyebrow">Pricing</div>
+      <h2>按你的婚礼来报价。</h2>
+      <p class="lede">每一场婚礼都不一样，所以我们不拿固定配套来套你。了解你的婚礼之后，我们会给你一份清楚的专属报价。</p>
+      <p>报价包含婚前统筹和婚礼当天执行，付款分阶段进行，跟着婚前统筹的进度走。</p>
+      <p class="factors"><span>报价会看：</span>婚礼规模与桌数 · 场地 · 节目流程的复杂度 · Vendor 数量 · 宾客动线 · 统筹人数与分工</p>
+      <div class="btns"><a class="btn btn-solid wa-quote" href="#" target="_blank" rel="noopener">获取专属报价</a></div>
     </div>
-    <ul class="factors rise" aria-label="影响报价的因素">
-      <li>婚礼规模与桌数 <span class="en">Wedding size</span></li>
-      <li>场地 <span class="en">Venue</span></li>
-      <li>节目流程的复杂度 <span class="en">Programme</span></li>
-      <li>Vendor 数量 <span class="en">Vendors</span></li>
-      <li>宾客动线 <span class="en">Guest flow</span></li>
-      <li>统筹人数与分工 <span class="en">Coordination</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head rise">
-      <div class="eyebrow">FAQ</div>
-      <h2>常见问题。</h2>
-    </div>
-    <div class="faq">
-      <details><summary>什么是 Wedding Flow Design？</summary><div class="a">就是先把婚礼当天"怎么动"设计好：谁在什么时候出现在哪里、音乐什么时候进、灯光和摄影怎么配合、宾客怎么移动、上菜和节目怎么衔接。流程设计好了，当天才执行得顺。</div></details>
-      <details><summary>Wedding Planner 和 Wedding Coordinator 有什么分别？</summary><div class="a">Planner 通常从零开始帮你找 vendor、定预算、做设计。Coordinator 专注把你已经订好的一切串起来，确保婚礼当天照着流程走。很多新人 vendor 都订好了，缺的是一个人把所有东西接起来，这就是我们做的事。</div></details>
-      <details><summary>会跟我们已经订好的 vendor 配合吗？</summary><div class="a">会。婚礼前我们会跟场地、MC、乐队、摄影、化妆和布置对好流程和时间，婚礼当天由我们统一 cue。</div></details>
-      <details><summary>会安排几位 coordinator？</summary><div class="a">看桌数、场地和流程的复杂度来安排。报价的时候会清楚列出人数和分工。</div></details>
-      <details><summary>有婚前统筹吗？</summary><div class="a">有。包括 timeline、节目流程、vendor 沟通、场地动线和 rehearsal 安排。我们不是婚礼当天才出现。</div></details>
-      <details><summary>音乐和 cue 也会处理吗？</summary><div class="a">会。进场音乐、灯光、视频、致辞、敬酒、切蛋糕，每一个 cue 都由我们 call。</div></details>
-      <details><summary>遇到突发状况怎么办？</summary><div class="a">vendor 迟到、流程临时改动、下雨要转 Plan B，我们都在幕后处理。大部分时候，新人和宾客根本不会察觉。</div></details>
-      <details><summary>KL 以外的婚礼也接吗？</summary><div class="a">接。我们服务整个西马，Penang、JB 都去过。外地婚礼的交通和住宿会另外计算。</div></details>
-      <details><summary>应该什么时候预订？</summary><div class="a">建议婚礼前 6 到 12 个月，吉日和热门日子会比较早满。最晚也建议在婚礼前 2 到 3 个月，让我们有足够时间做婚前统筹。</div></details>
+    <div class="faq-wrap rise" id="faq">
+      <div class="eyebrow">FAQ · 常见问题</div>
+      <div class="faq">
+        <details><summary>Wedding Planner 和 Wedding Coordinator 有什么分别？</summary><div class="a">Planner 通常从零开始帮你找 vendor、定预算、做设计。Coordinator 专注把你已经订好的一切串起来，确保婚礼当天照着流程走。很多新人 vendor 都订好了，缺的是一个人把所有东西接起来，这就是我们做的事。</div></details>
+        <details><summary>会跟我们已经订好的 vendor 配合吗？</summary><div class="a">会。婚礼前我们会跟场地、MC、乐队、摄影、化妆和布置对好流程和时间，婚礼当天由我们统一 cue。</div></details>
+        <details><summary>会安排几位 coordinator？</summary><div class="a">看桌数、场地和流程的复杂度来安排。报价的时候会清楚列出人数和分工。</div></details>
+        <details><summary>遇到突发状况怎么办？</summary><div class="a">vendor 迟到、流程临时改动、下雨要转 Plan B，我们都在幕后处理。大部分时候，新人和宾客根本不会察觉。</div></details>
+        <details><summary>KL 以外的婚礼也接吗？</summary><div class="a">接。我们服务整个西马，Penang、JB 都去过。外地婚礼的交通和住宿会另外计算。</div></details>
+        <details><summary>应该什么时候预订？</summary><div class="a">建议婚礼前 6 到 12 个月，吉日和热门日子会比较早满。最晚也建议在婚礼前 2 到 3 个月，让我们有足够时间做婚前统筹。</div></details>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
-<section class="tint contact" id="contact">
+<!-- ============ 7. LET'S TALK ============ -->
+<section class="talk" id="contact">
+  <div class="bg"><img src="../media/penang-cake.jpg" alt="" loading="lazy"></div>
   <div class="wrap grid">
-    <div class="rise" style="display:flex;flex-direction:column;gap:22px;min-width:0">
+    <div class="talk-copy rise">
       <div class="eyebrow">Let's talk</div>
-      <h2>跟我们聊聊<br>你的婚礼。</h2>
-      <p class="lede">填好右边的资料，按一下就会打开 WhatsApp，资料已经帮你写好在 message 里。</p>
+      <h2>婚礼应该被记住的，<br>是那些瞬间，<br>不是那些问题。</h2>
+      <p class="en">Let us take care of the flow.</p>
       <div class="direct">
         <a class="wa-link" href="#" target="_blank" rel="noopener"><span>WhatsApp</span><b>010-568 1636</b></a>
         <div><span>Email</span><b id="mail">madetoflowevent@gmail.com</b><button class="copy-btn" data-copy="madetoflowevent@gmail.com" type="button">Copy</button></div>
         <a href="https://www.instagram.com/made_to_flow/" target="_blank" rel="noopener"><span>Instagram</span><b>@made_to_flow</b></a>
       </div>
     </div>
-    <form class="form rise" id="form" novalidate>
+    <form class="form card rise" id="form" novalidate>
+      <p class="form-title">告诉我们你的婚礼，<br>我们帮你写好 WhatsApp。</p>
       <label>称呼<input id="c_name" placeholder="例如 Ms Kacey" autocomplete="name"></label>
       <label>婚礼日期<input id="c_date" type="date"></label>
       <label class="full">婚礼场地<input id="c_venue" placeholder="酒店 / 餐厅 / 户外场地"></label>
-      <label>桌数<input id="c_tables" inputmode="numeric" placeholder="例如 40"></label>
-      <label>想了解<select id="c_need">
+      <label class="full">想了解<select id="c_need">
         <option>婚前统筹 + 婚礼当天执行</option>
         <option>婚礼当天统筹</option>
         <option>还不确定，想先了解</option>
       </select></label>
-      <label class="full">已经订好的 vendor（可以不填）<textarea id="c_vendors" placeholder="例如 MC、乐队、摄影、布置"></textarea></label>
       <div class="full" style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
         <a class="btn btn-solid" id="formSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>用 WhatsApp 发送</a>
-        <span class="hint" style="font-size:13px;color:var(--stone)">会打开 WhatsApp，你可以先看过 message 再按发送。</span>
+        <span class="hint">会打开 WhatsApp，你可以先看过 message 再按发送。</span>
       </div>
     </form>
   </div>
 </section>
-
-<!-- ============ CLOSING ============ -->
-<section class="closing">
-  <div class="bg"><img src="../media/penang-ceremony.jpg" alt="" loading="lazy"></div>
-  <div class="wrap rise">
-    <h2>婚礼应该被记住的，<br>是那些瞬间，<br>不是那些问题。</h2>
-    <p class="en">Let us take care of the flow.</p>
-    <div class="btns">
-      <a class="btn btn-light wa-link" href="#" target="_blank" rel="noopener">WhatsApp 咨询档期</a>
-      <a class="btn btn-ghost-light" href="#contact">填写婚礼资料</a>
-    </div>
-  </div>
-</section>
 </main>
+
 
 <!-- ============ FOOTER ============ -->
 <footer>
@@ -729,8 +662,8 @@ footer a:hover{text-decoration:underline}
       <div>
         <h4>EXPLORE</h4>
         <ul>
-          <li><a href="#work">真实婚礼</a></li>
           <li><a href="#services">服务</a></li>
+          <li><a href="#work">真实婚礼</a></li>
           <li><a href="#faq">常见问题</a></li>
         </ul>
       </div>
@@ -760,9 +693,9 @@ footer a:hover{text-decoration:underline}
     if(v("c_name"))lines.push("称呼："+v("c_name"));
     lines.push("婚礼日期："+(fmt(v("c_date"))||"还没确定"));
     if(v("c_venue"))lines.push("场地："+v("c_venue"));
-    if(v("c_tables"))lines.push("桌数："+v("c_tables"));
+    if(document.getElementById("c_tables")&&v("c_tables"))lines.push("桌数："+v("c_tables"));
     lines.push("想了解："+v("c_need"));
-    if(v("c_vendors"))lines.push("已订 vendor："+v("c_vendors"));
+    if(document.getElementById("c_vendors")&&v("c_vendors"))lines.push("已订 vendor："+v("c_vendors"));
     document.getElementById("formSend").href=wa(lines.join("\n"));
   }
   const form=document.getElementById("form");
@@ -825,10 +758,10 @@ footer a:hover{text-decoration:underline}
     h.classList.remove("rise");h.classList.add("split");
   });
   // gentle stagger for items that sit side by side
-  [".pillars",".services",".quotes"].forEach(sel=>document.querySelectorAll(sel).forEach(g=>
+  [".words",".svc3",".voices"].forEach(sel=>document.querySelectorAll(sel).forEach(g=>
     [...g.children].forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+"ms"})));
   if(!reduce&&"IntersectionObserver" in window){
-    const els=[...document.querySelectorAll(".rise,.split,.reveal,.process")].filter(el=>el.getBoundingClientRect().top>innerHeight*.92);
+    const els=[...document.querySelectorAll(".rise,.split,.reveal,.process")].filter(el=>el.getBoundingClientRect().top>innerHeight*.92&&!(innerWidth<900&&el.closest(".voices"))&&!(innerWidth<760&&el.closest(".cases")));
     els.forEach(el=>el.classList.add("pre"));
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.remove("pre");io.unobserve(t);setTimeout(()=>{t.style.transitionDelay=""},1500)}}),{rootMargin:"0px 0px -10% 0px"});
     els.forEach(el=>io.observe(el));
