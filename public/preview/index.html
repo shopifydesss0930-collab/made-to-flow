@@ -75,7 +75,7 @@ section{padding-block:clamp(84px,12vw,148px)}
 .links a:hover{opacity:1}
 .links .btn{min-height:40px;padding:0 18px;font-size:13px}
 .nav .btn-nav{background:var(--on-dark);color:var(--ink);opacity:1}
-.nav.scrolled{background:rgba(244,239,230,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav.scrolled{background:rgba(244,239,230,.97);box-shadow:0 1px 0 var(--line)}
 .nav.scrolled .nav-in{height:62px}
 .nav.scrolled .brand,.nav.scrolled .links a{color:var(--ink)}
 .nav.scrolled .brand .cream{display:none}
@@ -102,7 +102,14 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
 /* hero */
 .hero{position:relative;min-height:max(620px,92svh);display:flex;align-items:flex-end;color:var(--on-dark);overflow:hidden;padding:0}
 .hero-media{position:absolute;inset:0}
-.hero-media{will-change:transform}
+.hero-media{transform:translateZ(0)}
+/* gentle parallax, run by the browser's compositor (no scroll JS); browsers without support simply skip it */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){
+    @keyframes heroDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,14%,0)}}
+    .hero-media{animation:heroDrift linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+  }
+}
 .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 2.2s ease,transform 0s linear 2.2s}
 .hero-media img.on{opacity:1}
 @media (prefers-reduced-motion:no-preference){.hero-media img.on{transform:scale(1.12);transition:opacity 2.2s ease,transform 9s ease-out}}
@@ -728,7 +735,6 @@ footer a:hover{text-decoration:underline}
     nav.classList.toggle("scrolled",y>40);
     const nearEnd=innerHeight+y>document.documentElement.scrollHeight-260;
     float.classList.toggle("hide",y<innerHeight*.6||nearEnd);
-    if(!reduce&&y<innerHeight*1.2)hero.style.transform=`translateY(${y*.18}px)`;
     ticking=false;
   }
   addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});

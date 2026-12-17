@@ -37,6 +37,7 @@
 - `motion-design`（LottieFiles，MIT）：动画的节奏、缓动、出场顺序原则。改网站或请柬的任何动画前先看。
   - Made To Flow 用 **Premium（高级 / 编辑杂志感）** 风格：缓动 `cubic-bezier(0.4,0,0.2,1)`，0% 回弹，不要弹跳，慢淡入 + 轻微位移（15–25px）或缩放 98%→100%，时长约 350 / 500 / 800ms。
   - 一定要加 `prefers-reduced-motion`；只动 transform + opacity；手机上少用视差。
+  - Hero 视差不要用 scroll JS（老板 iPhone 上会卡）：V5 用 CSS `animation-timeline:scroll(root)`，不支援的浏览器就不动。导航栏不要用 backdrop-filter 模糊（滑过大图时很耗手机效能）。
   - 它的 Creator MCP（导出 MP4 / Lottie 文件）是 LottieFiles 的付费外部服务，老板没要求就不要推荐。
 - `css-animation`（neonwatty，MIT）：做独立的 HTML/CSS 小动画（例如「流程 5 步」示范动画）。原文要用 Claude in Chrome；在云端就用已装好的 Playwright 截图检查。
 - 原则不变：动画是加分，不能改掉已确认的 V4 视觉和版面。
