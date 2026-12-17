@@ -317,16 +317,15 @@ footer a:hover{text-decoration:underline}
 .case .ph{aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:var(--cream);margin-bottom:12px}
 .case .ph img,.case .ph video{width:100%;height:100%;object-fit:cover}
 .case:nth-child(2){margin-top:0}
-@media (min-width:760px){.case:nth-child(2){margin-top:72px}}
 .case .meta{font-size:11px;letter-spacing:.26em;color:var(--stone);text-transform:uppercase}
 .case .names{font-family:var(--display-en);font-size:clamp(26px,2.6vw,32px);font-weight:500;letter-spacing:.05em;line-height:1.15}
 .case .names.cn{font-family:var(--display-cn);font-size:24px}
 .case p{font-size:14.5px;color:#5A4E4B}
 .case blockquote{margin:8px 0 0;padding-left:14px;border-left:1px solid var(--sand);font-family:var(--display-cn);font-size:15px;line-height:1.8;color:var(--ink)}
-.voices{margin-top:clamp(72px,10vw,120px);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,82%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scrollbar-width:none}
-.voices::-webkit-scrollbar{display:none}
-@media (min-width:900px){.voices{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;margin-inline:0;padding-inline:0;gap:28px}}
-.voices figure{margin:0;scroll-snap-align:start;padding:28px 0 0;border-top:1px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.voices{margin-top:clamp(64px,10vw,120px);display:grid;grid-template-columns:1fr;gap:28px}
+@media (min-width:640px){.voices{grid-template-columns:1fr 1fr;gap:32px 28px}}
+@media (min-width:1000px){.voices{grid-template-columns:repeat(4,1fr)}}
+.voices figure{margin:0;min-width:0;padding:24px 0 0;border-top:1px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
 .voices blockquote{margin:0;font-family:var(--display-cn);font-size:16.5px;line-height:1.85;font-weight:500}
 .voices blockquote::before{content:"“";display:block;font-family:var(--display-en);font-size:46px;line-height:.6;color:var(--sand);margin-bottom:6px}
 .voices figcaption{font-size:11px;letter-spacing:.22em;color:var(--stone);text-transform:uppercase}
@@ -334,10 +333,10 @@ footer a:hover{text-decoration:underline}
 /* 5 behind the flow (dark) */
 .crew{display:grid;grid-template-columns:1fr;gap:clamp(36px,5vw,72px);margin-top:clamp(80px,11vw,130px);padding-top:clamp(56px,8vw,90px);border-top:1px solid var(--line-dark);align-items:center}
 @media (min-width:900px){.crew{grid-template-columns:1fr 1fr}}
-.crew-ph{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.crew-ph{max-width:340px;width:100%;justify-self:center}
+@media (max-width:899px){.crew-ph{max-width:62%}}
 .crew-ph .ph{border-radius:3px;overflow:hidden;background:#3a2422}
 .crew-ph .a{aspect-ratio:3/4}
-.crew-ph .b{aspect-ratio:3/4;margin-bottom:-40px}
 .crew-ph img{width:100%;height:100%;object-fit:cover}
 .crew-ph .a img{object-position:50% 20%}
 .crew-copy{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -363,15 +362,17 @@ footer a:hover{text-decoration:underline}
 
 /* phone: shorter page */
 @media (max-width:759px){
-  .cases{grid-auto-flow:column;grid-auto-columns:80%;grid-template-columns:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);padding-bottom:6px;scrollbar-width:none}
-  .cases::-webkit-scrollbar{display:none}
-  .case{scroll-snap-align:start}
+  .cases{gap:36px}
+  .case{display:grid;grid-template-columns:38% 1fr;column-gap:16px;row-gap:4px;align-items:start}
+  .case .ph{grid-row:1/6;margin:0}
+  .case .names{font-size:24px}
+  .case .names.cn{font-size:21px}
+  .case p{font-size:14px}
+  .case blockquote{grid-column:1/-1;margin-top:12px}
   .bts .film{aspect-ratio:4/5;max-width:none}
   .crew .facts b{font-size:30px}
   .tl .step{padding-bottom:28px}
 }
-.swipe-hint{display:none;font-size:11px;letter-spacing:.2em;color:var(--stone);text-transform:uppercase;margin-top:14px}
-@media (max-width:759px){.swipe-hint{display:block}}
 
 /* 7 let's talk */
 .talk{position:relative;overflow:hidden;color:var(--on-dark)}
@@ -511,7 +512,7 @@ footer a:hover{text-decoration:underline}
     <div class="cases">
       <article class="case">
         <div class="reveal ph"><img src="../media/kacey.jpg" alt="Adrian 与 Kacey 在宴会厅" loading="lazy"></div>
-        <div class="meta">12.09.2026 · Kuala Lumpur</div>
+        <div class="meta">12.09.2026 · KL</div>
         <div class="names">Adrian &amp; Kacey</div>
         <p>宴会厅婚礼。从婚前流程到进场、节目和气球落下的那一刻，全程由我们统筹。</p>
         <blockquote>很多事情我甚至还来不及担心，你们已经帮我们想好了、安排好了，让我们这对新人可以真正放下心来，安心享受属于我们的这一天。</blockquote>
@@ -530,7 +531,6 @@ footer a:hover{text-decoration:underline}
         <blockquote>婚礼当天不管遇到什么小状况，你们都能马上处理好，让我们可以真正放松、好好享受属于我们的那一天。</blockquote>
       </article>
     </div>
-    <p class="swipe-hint">左右滑动看更多 →</p>
     <div class="voices" id="words" aria-label="新人们说">
       <figure class="rise"><blockquote>现在婚礼结束了，回头看，真的觉得 Wedding Coordinator 是一场婚礼里非常非常重要的存在。</blockquote><figcaption>Adrian &amp; Kacey</figcaption></figure>
       <figure class="rise"><blockquote>从前期沟通到婚礼当天，整个过程都让人非常安心，信息回复从来没有慢过。</blockquote><figcaption>Penang · 外地婚礼</figcaption></figure>
@@ -568,7 +568,6 @@ footer a:hover{text-decoration:underline}
     <div class="crew" id="about">
       <div class="crew-ph">
         <div class="reveal ph a"><img src="../media/desmond.jpg" alt="Desmond，Made To Flow Team Leader" loading="lazy"></div>
-        <div class="reveal ph b"><img src="../media/jack-rebecca.jpg" alt="统筹团队与 Jack 和 Rebecca 合照" loading="lazy"></div>
       </div>
       <div class="crew-copy rise">
         <div class="eyebrow">People behind the flow</div>
@@ -576,7 +575,7 @@ footer a:hover{text-decoration:underline}
         <p>我们从宴会厅的第一线做起，从服务、督导到婚礼统筹，看过婚礼在幕后真正发生的每一件事。今天，我们把这些经验整理成清楚的 SOP、分工和工具。婚礼当天，你见到的是一个分工清楚的团队，不是临时找来的帮手。</p>
         <div class="facts">
           <div><b>7 年+</b><span>婚礼与宴会现场经验</span></div>
-          <div><b>West MY</b><span>KL、Selangor、Penang、JB 都去过</span></div>
+          <div><b>West MY</b><span>KL · Selangor · Penang · JB</span></div>
         </div>
         <p class="who"><b>Desmond</b> · Team Leader</p>
       </div>
@@ -761,7 +760,7 @@ footer a:hover{text-decoration:underline}
   [".words",".svc3",".voices"].forEach(sel=>document.querySelectorAll(sel).forEach(g=>
     [...g.children].forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+"ms"})));
   if(!reduce&&"IntersectionObserver" in window){
-    const els=[...document.querySelectorAll(".rise,.split,.reveal,.process")].filter(el=>el.getBoundingClientRect().top>innerHeight*.92&&!(innerWidth<900&&el.closest(".voices"))&&!(innerWidth<760&&el.closest(".cases")));
+    const els=[...document.querySelectorAll(".rise,.split,.reveal,.process")].filter(el=>el.getBoundingClientRect().top>innerHeight*.92);
     els.forEach(el=>el.classList.add("pre"));
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.remove("pre");io.unobserve(t);setTimeout(()=>{t.style.transitionDelay=""},1500)}}),{rootMargin:"0px 0px -10% 0px"});
     els.forEach(el=>io.observe(el));
