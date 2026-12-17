@@ -15,9 +15,15 @@
 
 ## 视觉（V4，已确认，不要改）
 - 象牙 #F4EFE6（主底色）· 深酒红褐 #2A1514（文字和深色段落）· 酒红 #6E1F1E（只用在 CTA）。
-- 字体：Noto Serif SC（中文标题）· Cormorant Garamond 斜体（英文点缀）· Manrope（内文）。
+- 字体（V6，2026-12-17 老板指定，取代 V4 的 Noto Serif SC / Manrope；预览中）：英文标题 Cormorant Garamond 400 · 中文标题 Noto Sans SC 300 · 中文内文 Noto Sans SC 400 · 英文内文 / 导航 DM Sans 400 · 按钮 DM Sans 500。标题不要全部加粗，中文标题字距放宽（约 .06em）。
 - 风格：编辑式婚礼杂志感，大图与留白交替。深色段落里的按钮用象牙色。
 - **已否决**：常青绿 / 森林绿、薄荷绿、Crimson 红字标题、全暗色版。
+
+## 文案规则（2026-12-17）
+- 对象是马来西亚华人新人：简体中文为主，自然、优雅、温暖、专业；英文只用在业界常用词（vendor、timeline、cue、Plan B、Wedding Planner / Coordinator）。
+- **标点**：标题、副标题、按钮、短句不加句号；长段落才用中文标点。英文短句也不加句号。
+- 用词统一：司仪（不用 MC）、vendor、timeline、cue、婚前统筹、婚礼当天统筹。我们是 Wedding Flow Designer & Coordinator，不是 Wedding Planner。
+- 新人评价保留原话，只把繁体转成简体（Ziliang & Janice）。不编造评价或成绩。
 
 ## 网站结构
 - 静态 HTML，没有构建步骤。`public/index.html` 是整个首页（CSS/JS 都写在里面），照片和影片在 `public/media/`。
