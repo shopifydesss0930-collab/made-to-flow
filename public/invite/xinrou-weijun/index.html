@@ -209,12 +209,13 @@ h2.zh{font-family:var(--zh);font-weight:300;font-size:30px;letter-spacing:.12em;
 .thanks p.zh{font-style:normal;font-size:13px;letter-spacing:.1em}
 
 /* ---------- FINALE (full-screen photo) ---------- */
-.finale{min-height:100svh;padding:0;overflow:hidden;background:#2b1f19;display:flex;align-items:flex-end;justify-content:center}
-.pan{position:absolute;inset:0;overflow:hidden}
-.pan img{position:absolute;top:0;left:0;height:100%;width:auto;max-width:none;will-change:transform;opacity:0;transition:opacity 1.6s var(--ease);transform-origin:50% 60%}
-.finale.in .pan img{opacity:1}
-.finale-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,15,.35) 0%,rgba(30,20,15,0) 22%,rgba(30,20,15,0) 48%,rgba(30,20,15,.55) 70%,rgba(30,20,15,.88) 100%)}
-.finale-txt{position:relative;padding:0 30px calc(env(safe-area-inset-bottom) + 64px);text-align:center;color:var(--ivory)}
+.finale{min-height:100svh;padding:0 0 30px;overflow:hidden;background:#2b1f19;display:flex;flex-direction:column;justify-content:center}
+.finale-bg{position:absolute;inset:0;background:url(photo-red-bg.jpg) center/cover}
+.finale-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,15,.2),rgba(30,20,15,.55) 60%,rgba(30,20,15,.9))}
+.finale-ph{position:relative;width:100%;aspect-ratio:980/1066;margin:0;-webkit-mask:linear-gradient(180deg,transparent,#000 6%,#000 74%,transparent);mask:linear-gradient(180deg,transparent,#000 6%,#000 74%,transparent)}
+.finale-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.finale-ph.rv{transform:scale(1.02);transition-duration:1.4s}.in .finale-ph.rv{transform:none}
+.finale-txt{position:relative;margin-top:-34px;padding:0 30px calc(env(safe-area-inset-bottom) + 10px);text-align:center;color:var(--ivory)}
 .finale .see{font-family:var(--script);font-size:56px;line-height:1;color:#f6ead6;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .finale .see.zh{font-family:var(--zh);font-weight:300;font-size:28px;letter-spacing:.3em;padding-left:.3em;line-height:1.4}
 .finale .love{margin-top:18px;font-size:17px;font-style:italic;color:rgba(246,240,230,.82)}
@@ -240,12 +241,12 @@ h2.zh{font-family:var(--zh);font-weight:300;font-size:30px;letter-spacing:.12em;
 .foot{margin-top:40px;font-family:var(--sans);font-size:9px;letter-spacing:.3em;color:rgba(246,240,230,.35);padding-bottom:env(safe-area-inset-bottom)}
 
 /* ---------- ENVELOPE OPENER ---------- */
-.opener{position:fixed;inset:0;z-index:40;background:radial-gradient(120% 85% at 50% 40%,#f3eadb,#d9c4a5 82%);overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.opener{position:fixed;inset:0;z-index:40;background:#e3dccf;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .opener.gone{display:none}
-.env{position:absolute;left:50%;top:0;width:min(100vw,480px);height:100%;transform:translateX(-50%);perspective:1200px}
-.env-in{position:absolute;inset:0;background:linear-gradient(180deg,#b99a78,#d8c2a4 55%,#cdb594)}
-.env-in::after{content:"";position:absolute;inset:0;background:url(paper.webp) 0 0/360px;opacity:.5}
-.card{position:absolute;left:8%;top:6%;width:84%;aspect-ratio:3/4.3;will-change:transform;transform-origin:50% 50%;backface-visibility:hidden}
+.env{position:absolute;left:50%;top:0;width:max(min(100vw,480px),52.94dvh);aspect-ratio:1080/2040;transform:translateX(-50%);perspective:1300px}
+.env-in{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 47.06%);background:linear-gradient(180deg,#cdbfa8,#dcd0bd 70%,#e3d9c8)}
+.env-in::after{content:"";position:absolute;inset:0;background:url(paper.webp) 0 0/360px;opacity:.6}
+.card{position:absolute;left:9%;top:3%;width:82%;aspect-ratio:3/4.3;will-change:transform;transform-origin:50% 50%;backface-visibility:hidden}
 .card-face{position:absolute;inset:0;background:#faf5ec;border-radius:3px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px rgba(30,20,14,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .card-face::before{content:"";position:absolute;inset:0;background:url(paper.webp) 0 0/360px;opacity:.6}
 .card-face::after{content:"";position:absolute;inset:12px;border:1px solid rgba(184,133,90,.5);border-radius:2px;box-shadow:inset 0 0 0 4px #faf5ec,inset 0 0 0 5px rgba(184,133,90,.25)}
@@ -258,27 +259,24 @@ h2.zh{font-family:var(--zh);font-weight:300;font-size:30px;letter-spacing:.12em;
 .card-face .z{font-family:var(--zh);font-size:12px;letter-spacing:.6em;padding-left:.6em;color:var(--muted)}
 .card-face .sprig{width:64px;height:20px;color:var(--caramel);margin-top:10px}
 .card.glow .card-face{box-shadow:0 0 0 1px rgba(255,236,210,.6),0 0 60px 10px rgba(255,214,170,.35),0 24px 50px rgba(30,20,14,.4);transition:box-shadow 1.2s var(--ease)}
-.env-body{position:absolute;inset:0;clip-path:polygon(0 25%,50% 53%,100% 25%,100% 100%,0 100%);background:linear-gradient(180deg,#eadcc6,#e4d3b9);will-change:transform,opacity}
-.env-body::before{content:"";position:absolute;inset:0;background:url(paper.webp) 0 0/360px;opacity:.9}
-.env-body svg{position:absolute;inset:0;width:100%;height:100%}
+.env-body{position:absolute;inset:0;background:url(envelope.jpg) center/100% 100% no-repeat;clip-path:polygon(0 0,50% 47.06%,100% 0,100% 100%,0 100%);will-change:transform,opacity}
 .flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
-.flap>div{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 27%,50% 60%,0 27%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.flap-front{background:linear-gradient(180deg,#f5ecdf,#ede0cc 75%,#e3d2b8)}
-.flap-front::before{content:"";position:absolute;inset:0;background:url(paper.webp) 0 0/360px}
-.flap-back{transform:rotateX(180deg);background:#8f4430}
-.flap-back::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(234,201,160,.16) 0 1px,transparent 1px 11px),repeating-linear-gradient(45deg,rgba(234,201,160,.16) 0 1px,transparent 1px 11px)}
-.flap-shade{position:absolute;inset:0;clip-path:polygon(0 27%,50% 60%,100% 27%,100% 29.8%,50% 63.5%,0 29.8%);background:linear-gradient(180deg,rgba(70,45,30,.24),rgba(70,45,30,.08));transition:opacity .4s}
+.flap>div{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 47.06%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap-front{background:url(envelope.jpg) center/100% 100% no-repeat}
+.flap-back{transform:rotateX(180deg);background:linear-gradient(180deg,#e9e0d0,#ddd1bd)}
+.flap-back::before{content:"";position:absolute;inset:0;background:url(paper.webp) 0 0/360px;opacity:.7}
+.flap-shade{position:absolute;inset:0;clip-path:polygon(0 0,50% 47.06%,100% 0,100% 1.4%,50% 49%,0 1.4%);background:linear-gradient(180deg,rgba(90,70,50,.16),rgba(90,70,50,.05));transition:opacity .4s}
 .opener.go .flap-shade{opacity:0}
-.seal{position:absolute;left:50%;top:60%;width:min(34vw,150px);aspect-ratio:1;transform:translate(-50%,-56%);will-change:transform,opacity}
-.seal svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px rgba(40,15,8,.45)) drop-shadow(0 8px 10px rgba(40,15,8,.25))}
-.seal-in{animation:sealBreath 3.2s ease-in-out infinite}
+.seal{position:absolute;left:50%;top:50.4%;width:36%;transform:translate(-50%,-50%);will-change:transform,opacity}
+.seal-in{position:relative;animation:sealBreath 3.2s ease-in-out infinite}
 .opener.go .seal-in{animation:none}
-@keyframes sealBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-.seal i{position:absolute;inset:6%;border-radius:50%;background:linear-gradient(115deg,transparent 38%,rgba(255,236,214,.75) 50%,transparent 62%) no-repeat;background-size:260% 100%;background-position:150% 0;mix-blend-mode:soft-light;pointer-events:none}
+.seal img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px rgba(40,10,5,.35)) drop-shadow(0 10px 14px rgba(40,10,5,.25))}
+@keyframes sealBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.seal i{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 36%,rgba(255,240,220,.9) 50%,transparent 64%) no-repeat;background-size:260% 100%;background-position:150% 0;mix-blend-mode:overlay;-webkit-mask:url(wax-seal.webp) center/100% 100% no-repeat;mask:url(wax-seal.webp) center/100% 100% no-repeat}
 .seal.shine i{animation:sealShine .9s var(--ease) forwards}
 @keyframes sealShine{to{background-position:-60% 0}}
-.env-copy{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10dvh);text-align:center;z-index:5;pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
-.env-copy .inv{font-family:var(--script);font-size:clamp(40px,12vw,52px);color:var(--cocoa)}
+.env-copy{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 8dvh);text-align:center;z-index:5;pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.env-copy .inv{font-family:var(--script);font-size:clamp(40px,12vw,52px);color:#6e2a1c;text-shadow:0 1px 0 rgba(255,255,255,.6)}
 .env-copy .guest{margin-top:2px}
 .env-copy .guest small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.42em;padding-left:.42em;color:var(--terra)}
 .env-copy .guest small.zh{font-family:var(--zh);font-size:11px}
@@ -312,35 +310,13 @@ h2.zh{font-family:var(--zh);font-weight:300;font-size:30px;letter-spacing:.12em;
         <svg class="sprig" viewBox="0 0 64 20" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M4 10h56"/><path d="M14 10c3-5 7-6 10-6-2 3-5 5-10 6zM14 10c3 5 7 6 10 6-2-3-5-5-10-6zM40 10c3-5 7-6 10-6-2 3-5 5-10 6zM40 10c3 5 7 6 10 6-2-3-5-5-10-6z"/><circle cx="32" cy="10" r="1.6" fill="currentColor"/></svg>
       </div>
     </div>
-    <div class="env-body" id="envBody">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="vs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5a40" stop-opacity=".18"/><stop offset=".25" stop-color="#7a5a40" stop-opacity="0"/></linearGradient></defs>
-        <polygon points="0,25 50,53 100,25 100,100 0,100" fill="url(#vs)"/>
-        <path d="M0 25 L50 53 L100 25" fill="none" stroke="rgba(255,250,240,.7)" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <path d="M0 100 L50 53 L100 100" fill="none" stroke="rgba(120,90,60,.10)" stroke-width="1" vector-effect="non-scaling-stroke"/>
-      </svg>
-    </div>
+    <div class="env-body" id="envBody"></div>
+    <div class="flap-shade" id="flapShade"></div>
     <div class="flap" id="flap">
       <div class="flap-back"></div>
       <div class="flap-front"></div>
     </div>
-    <div class="flap-shade"></div>
-    <div class="seal" id="seal"><div class="seal-in">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <defs>
-          <radialGradient id="sg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#c97a58"/><stop offset=".45" stop-color="#a24c34"/><stop offset="1" stop-color="#6c2717"/></radialGradient>
-          <radialGradient id="sg2" cx="60%" cy="68%" r="70%"><stop offset="0" stop-color="#b65e42"/><stop offset=".7" stop-color="#8e3b26"/><stop offset="1" stop-color="#76301e"/></radialGradient>
-        </defs>
-        <path d="M97.4 50.0 Q97.4 50.0 97.9 52.7 Q98.4 55.5 98.1 58.2 Q97.9 60.9 95.3 62.9 Q92.7 64.9 91.4 67.1 Q90.1 69.3 88.7 71.4 Q87.4 73.5 85.9 75.5 Q84.5 77.5 83.1 79.6 Q81.7 81.7 79.2 82.6 Q76.6 83.4 75.9 86.8 Q75.2 90.2 73.2 92.1 Q71.2 94.0 68.5 94.6 Q65.8 95.2 63.4 96.5 Q60.9 97.9 58.2 97.9 Q55.4 98.0 52.7 96.4 Q50.0 94.9 47.5 94.7 Q45.0 94.6 42.3 94.9 Q39.7 95.1 37.2 94.4 Q34.7 93.7 32.9 91.5 Q31.0 89.4 29.2 87.7 Q27.3 86.1 24.4 85.9 Q21.5 85.8 19.3 84.3 Q17.2 82.8 14.2 81.9 Q11.2 81.0 10.5 78.1 Q9.8 75.3 9.2 72.6 Q8.7 69.9 7.8 67.5 Q6.8 65.1 5.7 62.7 Q4.5 60.4 3.8 57.8 Q3.2 55.3 4.9 52.6 Q6.6 50.0 7.1 47.6 Q7.6 45.2 7.6 42.8 Q7.5 40.3 5.6 37.1 Q3.8 33.8 3.8 30.8 Q3.9 27.8 7.3 26.5 Q10.7 25.3 12.4 23.4 Q14.2 21.5 15.7 19.3 Q17.2 17.2 18.4 14.6 Q19.7 12.0 22.1 10.8 Q24.6 9.6 27.5 9.5 Q30.4 9.3 33.1 9.2 Q35.7 9.1 38.1 8.8 Q40.5 8.5 42.8 7.4 Q45.1 6.3 47.5 4.7 Q50.0 3.1 52.6 3.2 Q55.3 3.4 57.7 4.5 Q60.1 5.7 63.4 4.0 Q66.7 2.4 68.9 4.3 Q71.1 6.2 73.8 6.9 Q76.6 7.6 78.2 10.1 Q79.9 12.5 80.5 15.7 Q81.1 18.9 82.9 20.6 Q84.7 22.3 85.6 24.7 Q86.5 27.1 88.6 28.8 Q90.6 30.4 92.0 32.6 Q93.4 34.8 93.2 37.5 Q92.9 40.2 94.1 42.5 Q95.3 44.9 96.4 47.4Z" fill="url(#sg)"/>
-        <circle cx="50" cy="50" r="33" fill="url(#sg2)"/>
-        <circle cx="50" cy="50" r="33" fill="none" stroke="rgba(60,18,8,.45)" stroke-width="1.4" transform="translate(-.5 -.7)"/>
-        <circle cx="50" cy="50" r="33" fill="none" stroke="rgba(255,205,170,.35)" stroke-width="1" transform="translate(.5 .7)"/>
-        <circle cx="50" cy="50" r="28.5" fill="none" stroke="rgba(255,205,170,.28)" stroke-width=".6" stroke-dasharray=".8 1.6"/>
-        <g font-family="Corm,Cormorant Garamond,Georgia,serif" font-style="italic" text-anchor="middle">
-          <text x="50.6" y="59.6" font-size="27" fill="rgba(255,214,184,.38)">W&amp;X</text>
-          <text x="50" y="58.8" font-size="27" fill="#6f2817">W&amp;X</text>
-        </g>
-      </svg><i></i></div>
-    </div>
+    <div class="seal" id="seal"><div class="seal-in"><img src="wax-seal.webp" alt="W&amp;X wax seal"><i></i></div></div>
   </div>
   <canvas id="dust"></canvas>
   <div class="env-copy">
@@ -492,8 +468,8 @@ h2.zh{font-family:var(--zh);font-weight:300;font-size:30px;letter-spacing:.12em;
 
   <!-- CLOSING -->
   <section class="finale obs" id="finale">
-    <div class="pan"><img src="photo-red.jpg" alt="Weijun &amp; Xinrou" loading="lazy" id="panImg"></div>
-    <div class="finale-shade"></div>
+    <div class="finale-bg"></div>
+    <figure class="finale-ph rv"><img src="photo-red.jpg" alt="Weijun &amp; Xinrou" loading="lazy"></figure>
     <div class="finale-txt">
       <div class="see rv en">See you there</div>
       <div class="see rv zh">期待与你相见</div>
@@ -564,15 +540,6 @@ $('#ics').onclick=ics;$('#ics2').onclick=ics;
   if(att==='0'){$('#tEn').textContent='We will miss you'+(n?', '+n:'');$('#tZh').textContent=(n?n+'，':'')+'谢谢您的祝福'}
   else{$('#tEn').textContent=(n?n+', w':'W')+'e can\u2019t wait to see you';$('#tZh').textContent=(n?n+'，':'')+'期待与您相见'}
   e.target.classList.add('sent')}})();
-
-// finale photo pan (bride -> groom and back, 10s each way), runs only while the photo is on screen
-(function(){const img=$('#panImg'),sec=$('#finale');let x0=0,x1=0,vis=false,t0=null,raf=0;
- const calc=()=>{const H=sec.offsetHeight,W=sec.offsetWidth;const iw=H*1600/1066;const cl=v=>Math.min(0,Math.max(W-iw,v));x0=cl(W/2-iw*.30);x1=cl(W/2-iw*.62)};
- const put=k=>{img.style.transform=`translate3d(${(x0+(x1-x0)*k).toFixed(1)}px,0,0) scale(${(1.06-.06*k).toFixed(4)})`};
- const loop=()=>{const now=performance.now();if(!vis){raf=0;return}if(t0===null)t0=now;const ph=((now-t0)/10000)%2,u=ph<1?ph:2-ph;put(.5-.5*Math.cos(Math.PI*u));raf=requestAnimationFrame(loop)};
- calc();put(0);
- new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!reduce&&!raf)raf=requestAnimationFrame(loop)},{threshold:0}).observe(sec);
- addEventListener('resize',()=>{calc();if(reduce||!vis)put(0)})})();
 
 // background music
 const bgm=$('#bgm'),mBtn=$('#musicBtn');let wantMusic=true,actx,gain;
@@ -653,7 +620,7 @@ const confetti=(function(){const c=$('#confetti'),x=c.getContext('2d');let P=[],
   seal.classList.add('shine');
   setTimeout(()=>{const r=seal.getBoundingClientRect();sparks(r.left+r.width/2,r.top+r.height*.5)},480);
   // 520ms seal lifts away, flap opens
-  seal.animate([{transform:'translate(-50%,-56%) scale(1)',opacity:1},{transform:'translate(-50%,-90%) scale(.95)',opacity:1,offset:.45},{transform:'translate(-50%,-210%) scale(.8)',opacity:0}],{duration:1100,delay:520,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
+  seal.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(-50%,-85%) scale(.95)',opacity:1,offset:.45},{transform:'translate(-50%,-200%) scale(.8)',opacity:0}],{duration:1100,delay:520,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
   flap.animate([{transform:'rotateX(0deg)'},{transform:'rotateX(-172deg)'}],{duration:1300,delay:560,easing:'cubic-bezier(.55,0,.25,1)',fill:'forwards'});
   flap.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:1900,delay:560,fill:'forwards'});
   // 1150ms card glides out and settles in the centre
@@ -667,6 +634,7 @@ const confetti=(function(){const c=$('#confetti'),x=c.getContext('2d');let P=[],
   // 1600ms envelope sinks away beneath the card
   body.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(42%)',opacity:0}],{duration:1900,delay:1600,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'});
   inner.animate([{opacity:1},{opacity:0}],{duration:1500,delay:1900,easing:'ease',fill:'forwards'});
+  op.animate([{backgroundColor:'#e3dccf'},{backgroundColor:'#efe7da'}],{duration:1500,delay:1900,fill:'forwards'});
   setTimeout(()=>card.classList.add('glow'),3500);
   // 4500ms dissolve into the invitation
   await wait(4500);
@@ -675,7 +643,7 @@ const confetti=(function(){const c=$('#confetti'),x=c.getContext('2d');let P=[],
   clearTimeout(safety);finish()}
  op.addEventListener('click',play);op.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')play()});
  const done=()=>{if(ready)return;ready=true;op.classList.remove('loading');if(location.hash==='#open'){started=true;finish()}};
- Promise.all([document.fonts?document.fonts.ready:0,...['paper.webp'].map(s=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=s}))]).then(done);setTimeout(done,4000);
+ Promise.all([document.fonts?document.fonts.ready:0,...['paper.webp','envelope.jpg','wax-seal.webp','photo-main.jpg'].map(s=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=s}))]).then(done);setTimeout(done,4000);
 })();
 </script>
 </body>
