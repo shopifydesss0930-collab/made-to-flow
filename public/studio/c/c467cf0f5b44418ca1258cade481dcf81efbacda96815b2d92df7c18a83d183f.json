@@ -1,0 +1,28 @@
+{
+ "slug": "xinrou-weijun",
+ "a": "Weijun",
+ "b": "Xinrou",
+ "initials": "W&X",
+ "date": "2026-12-20",
+ "reception": "6:30 pm",
+ "dinner": "7:30 pm",
+ "start": "18:30",
+ "city": "KUALA LUMPUR",
+ "venue": "Goldhill Club",
+ "address": "No. 18, Jalan 7A/62A, Bandar Menjalara, 52200 Kuala Lumpur",
+ "rsvp": "2026-11-20",
+ "photos": {
+  "main": "/invite/xinrou-weijun/photo-main.jpg",
+  "two": "/invite/xinrou-weijun/photo-two.jpg",
+  "finale": "/invite/xinrou-weijun/photo-red.jpg",
+  "finaleBg": "/invite/xinrou-weijun/photo-red-bg.jpg"
+ },
+ "look": {
+  "palette": "ivory",
+  "envelope": "linen",
+  "seal": "wine",
+  "font": "a",
+  "lang": "zh",
+  "music": true
+ }
+}

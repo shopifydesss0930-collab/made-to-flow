@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 # Couples' e-invitations are private pages, keep them out of search results
 Disallow: /invite/
+Disallow: /studio/
 
 Sitemap: https://madetoflowevent.com/sitemap.xml

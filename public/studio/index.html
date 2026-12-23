@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2a1514">
+<title>Invitation Studio · Made To Flow</title>
+<style>
+@font-face{font-family:Corm;src:url(/invite/_studio/cormorant-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Corm;src:url(/invite/_studio/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Corm;src:url(/invite/_studio/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:DMS;src:url(/invite/_studio/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:DMS;src:url(/invite/_studio/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Pinyon;src:url(/invite/_studio/pinyon-script-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:GVibes;src:url(/invite/_studio/great-vibes-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--ivory:#f4efe6;--ink:#2a1514;--wine:#6e1f1e;--muted:#8b7a72;--line:rgba(42,21,20,.12);--serif:Corm,"Cormorant Garamond",Georgia,serif;--sans:DMS,"DM Sans","Noto Sans SC","PingFang SC",system-ui,sans-serif;--ease:cubic-bezier(.4,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.zh-s{font-family:"Noto Sans SC","PingFang SC",var(--sans);font-weight:300}
+
+/* ---------- gate ---------- */
+.gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 90% at 50% 30%,#3a1f1d,#1a0d0c);z-index:50}
+.gate-card{width:100%;max-width:380px;text-align:center;color:var(--ivory)}
+.gate .brand{font-family:var(--serif);font-weight:500;font-size:15px;letter-spacing:.42em;padding-left:.42em;opacity:.85}
+.gate h1{margin-top:26px;font-family:var(--serif);font-weight:400;font-style:italic;font-size:40px;line-height:1.1}
+.gate p{margin-top:12px;font-size:13.5px;line-height:1.8;color:rgba(244,239,230,.65);letter-spacing:.04em}
+.gate form{margin-top:30px;display:flex;flex-direction:column;gap:12px}
+.gate input{height:52px;border-radius:26px;border:1px solid rgba(244,239,230,.25);background:rgba(244,239,230,.06);color:var(--ivory);text-align:center;font-family:var(--sans);font-size:17px;letter-spacing:.3em;text-transform:uppercase;outline:none}
+.gate input:focus{border-color:rgba(244,239,230,.6)}
+.gate .err{color:#f0b9a8;font-size:12.5px;min-height:18px}
+.gate .go{height:50px;border-radius:25px;background:var(--ivory);color:var(--ink);font-weight:500;font-size:13px;letter-spacing:.18em}
+.gate .help{margin-top:22px;font-size:12px;color:rgba(244,239,230,.45)}
+.gate .help a{color:rgba(244,239,230,.75)}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:minmax(360px,440px) 1fr;height:100dvh}
+.panel{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:34px 34px 120px;border-right:1px solid var(--line)}
+.stage{position:relative;background:radial-gradient(110% 80% at 50% 40%,#3a1f1d,#1c0f0e 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.top-brand{font-family:var(--serif);font-weight:500;font-size:13px;letter-spacing:.42em;color:var(--ink)}
+.couple{margin-top:30px}
+.couple small{display:block;font-size:10px;letter-spacing:.34em;color:var(--wine)}
+.couple h1{margin-top:8px;font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.1}
+.couple h1 em{font-style:italic;color:var(--wine)}
+.couple p{margin-top:6px;font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+.intro{margin-top:16px;font-size:13px;line-height:1.85;color:var(--muted)}
+
+.sec{margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;gap:12px}
+.sec-h b{font-family:var(--serif);font-weight:400;font-size:14px;color:var(--wine)}
+.sec-h h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:24px}
+.sec-h span{font-size:12.5px;color:var(--muted);letter-spacing:.12em}
+.grid{display:grid;gap:10px;margin-top:16px}
+.grid>*{min-width:0}
+.font-g{grid-template-columns:1fr!important}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.opt{position:relative;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fbf8f3;text-align:left;transition:border-color .3s var(--ease),box-shadow .3s var(--ease),transform .2s}
+.opt:active{transform:scale(.98)}
+.opt.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.opt.on::after{content:"";position:absolute;top:9px;right:9px;width:16px;height:16px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='%23f4efe6' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.opt .nm{display:block;margin-top:9px;font-size:12.5px;letter-spacing:.06em}
+.opt .en{display:block;font-family:var(--serif);font-style:italic;font-size:13px;color:var(--muted)}
+.dots{display:flex}
+.dots i{width:22px;height:22px;border-radius:50%;margin-right:-6px;box-shadow:0 0 0 2px #fbf8f3}
+.envsw{height:52px;border-radius:6px;position:relative;overflow:hidden}
+.envsw::before{content:"";position:absolute;left:0;right:0;top:0;height:62%;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--f);filter:brightness(1.04)}
+.envsw::after{content:"";position:absolute;left:50%;top:46%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#7a1f1a}
+.opt.seal-o{padding:10px 6px;text-align:center}
+.opt.seal-o svg{width:46px;height:46px;display:block;margin:0 auto}
+.opt.seal-o .nm{margin-top:6px;font-size:11.5px}
+.fontprev{font-size:30px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.seg{display:flex;gap:8px;margin-top:16px}
+.seg button{flex:1;height:44px;border-radius:22px;border:1px solid var(--line);font-size:13px;letter-spacing:.08em;background:#fbf8f3}
+.seg button.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+
+.confirm-bar{position:fixed;left:0;bottom:0;width:min(440px,100%);padding:14px 34px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(244,239,230,0),var(--ivory) 30%);z-index:10}
+.cta{width:100%;height:52px;border-radius:26px;background:var(--wine);color:var(--ivory);font-weight:500;font-size:13px;letter-spacing:.2em;box-shadow:0 12px 26px -12px rgba(110,31,30,.6)}
+
+/* phone */
+.phone-wrap{position:relative;flex:none}
+.phone{position:absolute;left:0;top:0;width:414px;height:868px;border-radius:62px;padding:12px;background:#0d0b0b;box-shadow:0 0 0 1.5px #3b3232,0 40px 80px -30px rgba(0,0,0,.8),inset 0 0 0 1px #2a2424;transform-origin:0 0}
+.phone iframe{width:390px;height:844px;border:0;border-radius:50px;display:block;background:#f3eadb}
+.island{position:absolute;left:50%;top:22px;width:110px;height:32px;margin-left:-55px;border-radius:16px;background:#000;z-index:2;pointer-events:none}
+.stage-tools{display:flex;gap:10px;margin-top:22px}
+.tool{height:40px;padding:0 18px;border-radius:20px;border:1px solid rgba(244,239,230,.22);color:var(--ivory);font-size:12px;letter-spacing:.14em;display:flex;align-items:center;gap:8px}
+.tool svg{width:15px;height:15px}
+.stage-note{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.2em;color:rgba(244,239,230,.4)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,10,9,.55);opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.modal.on{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:460px;background:var(--ivory);border-radius:24px 24px 0 0;padding:30px 28px calc(24px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .45s var(--ease)}
+.modal.on .sheet{transform:none}
+@media (min-width:900px){.modal{align-items:center}.sheet{border-radius:24px}}
+.sheet h3{font-family:var(--serif);font-weight:400;font-style:italic;font-size:28px}
+.sheet .lead{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.8}
+.sum{margin-top:18px;border-top:1px solid var(--line)}
+.sum div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.sum span{color:var(--muted)}
+.sheet .cta{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none}
+.sheet .back{display:block;width:100%;margin-top:10px;height:44px;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-20px);opacity:0;background:var(--ink);color:var(--ivory);padding:10px 18px;border-radius:20px;font-size:12.5px;letter-spacing:.08em;z-index:70;transition:all .4s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- mobile / iPad portrait ---------- */
+@media (max-width:899px){
+ html{scroll-padding-top:calc(max(56svh,400px) + 10px);scroll-padding-bottom:90px}
+ .app{display:flex;flex-direction:column;height:auto}
+ .stage{order:-1;position:sticky;top:0;z-index:5;height:56svh;min-height:400px;padding:12px 0 8px;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+ .stage-tools{margin-top:10px}
+ .tool{height:34px;padding:0 14px;font-size:11px}
+ .stage-note{display:none}
+ .panel{border:0;padding:24px 22px 120px;position:relative;z-index:1;background:var(--ivory)}
+ .couple{margin-top:18px}.couple h1{font-size:30px}
+ .confirm-bar{width:100%;padding:12px 22px calc(12px + env(safe-area-inset-bottom))}
+ .g3.font-g{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- access gate -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="brand">MADE TO FLOW</div>
+    <h1>Invitation Studio</h1>
+    <p>欢迎来到你们的请柬设计室<br>请输入 Made To Flow 给你的访问码</p>
+    <form id="gateForm" autocomplete="off">
+      <input id="codeIn" maxlength="12" placeholder="访问码" autocapitalize="characters" spellcheck="false">
+      <div class="err" id="gateErr"></div>
+      <button class="go" type="submit">进入设计室</button>
+    </form>
+    <div class="help">没有访问码？<a href="https://wa.me/60105681636" target="_blank" rel="noopener">WhatsApp Made To Flow</a></div>
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="panel">
+    <div class="top-brand">MADE TO FLOW</div>
+    <div class="couple">
+      <small>INVITATION STUDIO · 请柬设计室</small>
+      <h1 id="cpNames"></h1>
+      <p id="cpMeta"></p>
+    </div>
+    <p class="intro">选好你们喜欢的配色、信封、火漆印和字体，右边会马上看到效果。点手机画面就可以打开信封，看完整的开场。</p>
+
+    <div class="sec">
+      <div class="sec-h"><b>01</b><h2>Colour</h2><span>配色</span></div>
+      <div class="grid g2" id="optPalette"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><b>02</b><h2>Envelope</h2><span>信封</span></div>
+      <div class="grid g4" id="optEnvelope"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><b>03</b><h2>Wax seal</h2><span>火漆印</span></div>
+      <div class="grid g5" id="optSeal"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><b>04</b><h2>Typeface</h2><span>字体</span></div>
+      <div class="grid g3 font-g" id="optFont"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><b>05</b><h2>Language</h2><span>宾客打开时的语言</span></div>
+      <div class="seg" id="optLang"><button data-v="zh">中文</button><button data-v="en">English</button></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><b>06</b><h2>Music</h2><span>背景音乐</span></div>
+      <div class="seg" id="optMusic"><button data-v="1">开</button><button data-v="0">关</button></div>
+    </div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="phone-wrap" id="phoneWrap"><div class="phone" id="phone"><div class="island"></div><iframe id="pv" title="Invitation preview"></iframe></div></div>
+    <div class="stage-tools">
+      <button class="tool" id="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>重播开场</button>
+    </div>
+    <div class="stage-note">点手机画面打开信封</div>
+  </main>
+
+  <div class="confirm-bar"><button class="cta" id="confirmBtn">确认我的设计</button></div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <h3>Your invitation</h3>
+    <p class="lead">确认后会打开 WhatsApp，把你们的选择发给 Made To Flow，我们会照这个设计完成正式请柬</p>
+    <div class="sum" id="sum"></div>
+    <a class="cta" id="sendWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>发送给 Made To Flow</a>
+    <button class="back" id="closeModal">再看看</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const WA='60105681636';
+const OPTS={
+ palette:[['ivory','象牙暖棕','Warm Ivory',['#f6f0e6','#b8855a','#9c4a33','#3a2a21']],['wine','酒红金','Wine & Gold',['#f5efe7','#b08d57','#6e1f1e','#2a1514']],['sage','鼠尾草绿','Sage',['#f2f1ea','#a89263','#566b50','#2c3529']],['blue','雾蓝','Dusty Blue',['#f1f2f2','#a48f6c','#4f6680','#222d3a']],['noir','黑金','Noir & Gold',['#f3efe8','#cfae6e','#a7864f','#151413']],['blush','粉杏','Blush',['#f8f0ea','#c49a74','#b06a58','#4a2e2a']]],
+ envelope:[['linen','亚麻','Linen',['#f5ecdf','#e4d3b9']],['white','纯白','White',['#fdfcfa','#ecE9E3']],['kraft','牛皮纸','Kraft',['#d9b88f','#c29a6d']],['deep','深色','Deep',['#4b3c34','#372a24']]],
+ seal:[['wine','酒红',['#b0453c','#7a1f1a','#4a0f0c','#f3d48a']],['green','墨绿',['#4f7a62','#2e4a3a','#172a20','#f3d48a']],['navy','深蓝',['#4a5f8a','#23324f','#111a2c','#f3d48a']],['gold','金色',['#f0d79b','#c49b52','#8a6528','#6b4a17']],['black','黑色',['#4a4643','#1f1d1c','#0b0a0a','#e9cf8c']]],
+ font:[['a','经典花体','Classic Script','Pinyon,cursive',''],['b','浪漫手写','Romantic','GVibes,cursive',''],['c','简约衬线','Modern Serif','Corm,serif','italic']]
+};
+let CODE='',CFG=null,LOOK=null;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const norm=c=>(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function tryCode(code){code=norm(code);if(code.length<6)return null;
+ try{const r=await fetch('c/'+await sha256(code)+'.json',{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
+
+$('#gateForm').onsubmit=async e=>{e.preventDefault();const c=$('#codeIn').value;$('#gateErr').textContent='';const cfg=await tryCode(c);
+ if(!cfg){$('#gateErr').textContent='访问码不正确，请再确认一次';return}
+ CODE=norm(c);const u=new URL(location.href);u.searchParams.set('code',CODE);history.replaceState(null,'',u);start(cfg)};
+
+(async()=>{const c=new URLSearchParams(location.search).get('code');if(c){$('#codeIn').value=c;const cfg=await tryCode(c);if(cfg){CODE=norm(c);return start(cfg)}$('#gateErr').textContent='访问码不正确，请再确认一次'}})();
+
+function b64(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function pvSrc(){return '/invite/_studio/?studio=1&r='+Date.now()+'#c='+b64(Object.assign({},CFG,{look:LOOK}))}
+function save(){try{localStorage.setItem('mtf-studio-'+CODE,JSON.stringify(LOOK))}catch(e){}}
+function push(){const f=$('#pv');if(f.contentWindow)f.contentWindow.postMessage({type:'look',look:LOOK},location.origin);save()}
+
+function sealSvg(c){return `<svg viewBox="0 0 100 100"><defs><radialGradient id="m${c[0].slice(1)}" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient></defs><path d="M50 3l8 4 9-1 6 7 9 3 2 9 6 7-3 9 3 9-6 7-2 9-9 3-6 7-9-1-8 4-8-4-9 1-6-7-9-3-2-9-6-7 3-9-3-9 6-7 2-9 9-3 6-7 9 1z" fill="url(#m${c[0].slice(1)})" stroke-linejoin="round"/><circle cx="50" cy="50" r="31" fill="none" stroke="${c[3]}" stroke-width="2"/><text x="50" y="60" text-anchor="middle" font-family="Corm,serif" font-weight="500" font-size="26" fill="${c[3]}">${(CFG&&CFG.initials||'A&B').replace(/&/g,'&amp;').replace(/</g,'')}</text></svg>`}
+
+function build(){
+ const P=$('#optPalette');P.innerHTML=OPTS.palette.map(([k,zh,en,c])=>`<button class="opt" data-k="palette" data-v="${k}"><span class="dots">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span><span class="nm">${zh}</span><span class="en">${en}</span></button>`).join('');
+ $('#optEnvelope').innerHTML=OPTS.envelope.map(([k,zh,en,c])=>`<button class="opt" data-k="envelope" data-v="${k}"><div class="envsw" style="background:${c[1]};--f:${c[0]}"></div><span class="nm">${zh}</span><span class="en">${en}</span></button>`).join('');
+ $('#optSeal').innerHTML=OPTS.seal.map(([k,zh,c])=>`<button class="opt seal-o" data-k="seal" data-v="${k}">${sealSvg(c)}<span class="nm">${zh}</span></button>`).join('');
+ const nm=`${CFG.a} &amp; ${CFG.b}`.replace(/</g,'');
+ $('#optFont').innerHTML=OPTS.font.map(([k,zh,en,ff,st])=>`<button class="opt" data-k="font" data-v="${k}"><div class="fontprev" style="font-family:${ff};font-style:${st||'normal'}">${nm}</div><span class="nm">${zh}</span><span class="en">${en}</span></button>`).join('');
+ $$('.opt').forEach(b=>b.onclick=()=>{LOOK[b.dataset.k]=b.dataset.v;mark();push()});
+ $$('#optLang button').forEach(b=>b.onclick=()=>{LOOK.lang=b.dataset.v;mark();push()});
+ $$('#optMusic button').forEach(b=>b.onclick=()=>{LOOK.music=b.dataset.v==='1';mark();save();toast(LOOK.music?'宾客打开请柬时会播放音乐':'请柬不会播放音乐')});
+}
+function mark(){$$('.opt').forEach(b=>b.classList.toggle('on',LOOK[b.dataset.k]===b.dataset.v));$$('#optLang button').forEach(b=>b.classList.toggle('on',LOOK.lang===b.dataset.v));$$('#optMusic button').forEach(b=>b.classList.toggle('on',(LOOK.music?'1':'0')===b.dataset.v))}
+
+function fit(){const st=$('#stage'),w=$('#phoneWrap'),ph=$('#phone');const mob=innerWidth<900;
+ const availH=st.clientHeight-(mob?70:150),availW=st.clientWidth-40;const k=Math.min(availH/868,availW/414,1);
+ ph.style.transform=`scale(${k})`;w.style.width=414*k+'px';w.style.height=868*k+'px'}
+
+function start(cfg){CFG=cfg;let saved=null;try{saved=JSON.parse(localStorage.getItem('mtf-studio-'+CODE)||'null')}catch(e){}
+ LOOK=Object.assign({palette:'ivory',envelope:'linen',seal:'wine',font:'a',lang:'zh',music:true},cfg.look||{},saved||{});
+ $('#gate').hidden=true;$('#app').hidden=false;
+ const [y,m,d]=cfg.date.split('-');$('#cpNames').innerHTML=`${cfg.a.replace(/</g,'')} <em>&amp;</em> ${cfg.b.replace(/</g,'')}`;$('#cpMeta').textContent=`${d}.${m}.${y} · ${cfg.venue}`;
+ document.title=cfg.a+' & '+cfg.b+' · Invitation Studio';
+ build();mark();fit();addEventListener('resize',fit);
+ $('#pv').src=pvSrc();
+ $('#replay').onclick=()=>{$('#pv').src=pvSrc()};
+ const label=(k,v)=>{const o=OPTS[k].find(x=>x[0]===v);return o?o[1]:v};
+ $('#confirmBtn').onclick=()=>{const rows=[['配色',label('palette',LOOK.palette)],['信封',label('envelope',LOOK.envelope)],['火漆印',label('seal',LOOK.seal)+' · '+CFG.initials],['字体',label('font',LOOK.font)],['语言',LOOK.lang==='zh'?'中文':'English'],['背景音乐',LOOK.music?'开':'关']];
+  $('#sum').innerHTML=rows.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  const msg=`Hi Made To Flow 😊 这是我们的请柬设计\n${CFG.a} & ${CFG.b}（访问码 ${CODE}）\n\n`+rows.map(([a,b])=>`${a}：${b}`).join('\n')+`\n\n代码：${[LOOK.palette,LOOK.envelope,LOOK.seal,LOOK.font,LOOK.lang,LOOK.music?1:0].join('-')}`;
+  $('#sendWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);$('#modal').classList.add('on')};
+ $('#closeModal').onclick=()=>$('#modal').classList.remove('on');
+ $('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
+}
+</script>
+</body>
+</html>
