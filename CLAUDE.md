@@ -55,8 +55,11 @@
 ## 部署
 - GitHub：shopifydesss0930-collab/made-to-flow。
 - Cloudflare Worker：`madetoflow-site`（`wrangler.jsonc` 的 name 要跟它一样），推上 main 自动部署。
-- 网址：https://madetoflow-site.shopifydesss0930.workers.dev （还没有自己的域名）。
+- **正式网址：https://madetoflowevent.com**（2026-12-22 老板在 Cloudflare 接上的自定义域）。旧网址 madetoflow-site.shopifydesss0930.workers.dev 还能打开，首页有 canonical 指向新域名。
+- www.madetoflowevent.com 要在 Worker → 域 → 自定义域再加一个（2026-12-23 还没加）。
+- `public/robots.txt`（挡掉 /invite/，新人请柬不进 Google）和 `public/sitemap.xml`（只放首页）。
+- madetoflow.com 已经被别人用了（Etsy 商店），不要再推荐。
 
 ## 待处理
-- 买域名（候选 madetoflow.com / madetoflowwedding.com，在 Cloudflare 买）→ 之后加 sitemap / robots、Google Search Console、Google Business Profile、Web Analytics。
+- 加 www.madetoflowevent.com → Google Search Console（提交 sitemap）→ Google Business Profile → Web Analytics。
 - 第一张 Hero 照片如果老板拿到名字正确的版本，就换掉。
