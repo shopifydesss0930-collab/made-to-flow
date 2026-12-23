@@ -56,7 +56,8 @@
 - GitHub：shopifydesss0930-collab/made-to-flow。
 - Cloudflare Worker：`madetoflow-site`（`wrangler.jsonc` 的 name 要跟它一样），推上 main 自动部署。
 - **正式网址：https://madetoflowevent.com**（2026-12-22 老板在 Cloudflare 接上的自定义域）。旧网址 madetoflow-site.shopifydesss0930.workers.dev 还能打开，首页有 canonical 指向新域名。
-- www.madetoflowevent.com 也接好了（2026-12-23），两个都能打开，canonical 都指向 https://madetoflowevent.com/。
+- www.madetoflowevent.com 也接好了（2026-12-23）。**但 2026-12-23 晚上老板实测：只有 www.madetoflowevent.com 打得开，没有 www 的 madetoflowevent.com 打不开。** 修好前给客户的 link 一律用 www。待查：Worker → Settings → Domains & Routes 里 madetoflowevent.com 是否 Active、DNS 里 @ 记录是否挡住。修好前首页 canonical 指向打不开的网址，对 SEO 不利。
+- 请柬设计室：`/studio/?code=<访问码>`（只给已付款顾客），模板在 `public/invite/_studio/`，顾客设定在 `public/studio/c/<访问码的 sha256>.json`，robots 已挡。
 - `public/robots.txt`（挡掉 /invite/，新人请柬不进 Google）和 `public/sitemap.xml`（只放首页）。
 - madetoflow.com 已经被别人用了（Etsy 商店），不要再推荐。
 
