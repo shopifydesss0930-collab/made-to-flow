@@ -52,6 +52,14 @@
 - `css-animation`（neonwatty，MIT）：做独立的 HTML/CSS 小动画（例如「流程 5 步」示范动画）。原文要用 Claude in Chrome；在云端就用已装好的 Playwright 截图检查。
 - 原则不变：动画是加分，不能改掉已确认的视觉和版面。
 
+## 做网站 / 检查网站 Skills（2026-12-27 加入，Anthropic 官方，Apache 2.0）
+- `frontend-design`：做新页面或新请柬时的设计方法（先定颜色 / 字体 / 版面计划，再写代码，最后截图自我检查）。
+  - **老板已确认的视觉和文案永远优先。** 这个 skill 把「象牙底 + 衬线大标题」列为 AI 常见套路，但那是 Made To Flow 已确认的 V4 品牌，不能因此改掉。它的提醒只用在新东西（新请柬、新页面）还没定的部分。
+  - 它建议动画集中在一个重点时刻，不要每段都淡入上浮：跟 motion-design 一起用时，以这条为准，免得网站看起来像模板。
+- `webapp-testing`：用 Playwright 打开网页、截图、点按钮、看 console 错误。
+  - 这个容器里 Python 版 Playwright 没装，Node 版已装好（`require('playwright')`），用 Node 写一样的检查就可以。
+  - 推上线前至少检查：手机（390px）和电脑截图、console 没有错误、Hero 轮播点按钮数量对、WhatsApp 链接正确。
+
 ## 部署
 - GitHub：shopifydesss0930-collab/made-to-flow。
 - Cloudflare Worker：`madetoflow-site`（`wrangler.jsonc` 的 name 要跟它一样），推上 main 自动部署。
