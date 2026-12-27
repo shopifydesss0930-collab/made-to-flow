@@ -1,0 +1,3 @@
+# playwright-cli snapshots, traces and saved browser state
+.playwright-cli/
+*.auth-state.json

@@ -59,6 +59,11 @@
 - `webapp-testing`：用 Playwright 打开网页、截图、点按钮、看 console 错误。
   - 这个容器里 Python 版 Playwright 没装，Node 版已装好（`require('playwright')`），用 Node 写一样的检查就可以。
   - 推上线前至少检查：手机（390px）和电脑截图、console 没有错误、Hero 轮播点按钮数量对、WhatsApp 链接正确。
+- `playwright-cli`（Microsoft 官方，Apache 2.0，2026-12-27 加入）：用命令一步一步操作浏览器（打开、点、截图、看 console、模拟手机、`set-reduced-motion`、录影片）。快速检查网站优先用它。
+  - 云端容器没有 `playwright-cli` 命令，但已装的 Playwright 自带：用 `node /opt/node-tools/node_modules/playwright/cli.js cli <命令>` 代替 `playwright-cli`。
+  - 本地检查：在 `public/` 跑 `python3 -m http.server 8765`，再 `open http://localhost:8765/ --mobile`。用完要 `close`，并停掉 server。
+  - 云端容器默认连不到线上网址（workers.dev），要老板在环境设置允许才可以检查线上版本。
+  - 它产生的 `.playwright-cli/` 快照文件夹已写进 `.gitignore`，不要推上 GitHub。
 
 ## 部署
 - GitHub：shopifydesss0930-collab/made-to-flow。
